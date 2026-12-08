@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-08
+
+### Changed
+
+- Workflows use Node 24 compatible action versions (`checkout@v6`, `setup-node@v6`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) and build on Node 24, which removes the Node 20 deprecation warnings
+
 ## [1.0.0] - 2026-12-08
 
 First public release.

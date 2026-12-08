@@ -13,6 +13,17 @@ The workflow validates the project, minifies `index.html` (about 23 percent smal
 
 If you fork the project, replace `eulercodes/Inventory` in `README.md`, `CONTRIBUTING.md` and `.github/ISSUE_TEMPLATE/config.yml` with your own user and repository name. Upload `assets/social-preview.png` under **Settings → General → Social preview** so links to the repository show the banner.
 
+## Repository settings
+
+Set these on the repository page so it is easy to find and looks right when shared.
+
+| Setting | Value |
+| :-- | :-- |
+| About → Description | `Single-file, offline-first inventory and shopping tracker. One HTML file, no server, no account. Photos, providers, prices, payment plans, reminders, themes.` |
+| About → Website | `https://eulercodes.github.io/Inventory/` |
+| About → Topics | `inventory`, `inventory-management`, `shopping-list`, `gear-tracker`, `offline-first`, `single-file`, `vanilla-javascript`, `html`, `css`, `javascript`, `json`, `no-dependencies`, `privacy`, `pwa`, `github-pages`, `dark-mode`, `rtl` |
+| Settings → General → Social preview | Upload `assets/social-preview.png` (1280 x 640) |
+
 ## GitHub Pages from a branch
 
 You can also choose **Deploy from a branch** and select `main` and `/ (root)`. The app works in that mode, but the file is served unminified and the social preview tags keep their `__SITE_URL__` placeholder, so link previews will not show an image. The `.nojekyll` file is already included.
