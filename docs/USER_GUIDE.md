@@ -1,0 +1,140 @@
+# User guide
+
+This guide covers every part of Inventory. For a short introduction, see the [README](../README.md).
+
+## Contents
+
+- [Concepts](#concepts)
+- [Getting started](#getting-started)
+- [Working with items](#working-with-items)
+- [Sections and status groups](#sections-and-status-groups)
+- [Totals](#totals)
+- [Filters, sorting and search](#filters-sorting-and-search)
+- [Select mode](#select-mode)
+- [Undo, redo and history](#undo-redo-and-history)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Shopping list](#shopping-list)
+- [Reminders](#reminders)
+- [Import and export](#import-and-export)
+- [Photos](#photos)
+- [Saving](#saving)
+- [Appearance](#appearance)
+
+## Concepts
+
+| Term | Meaning |
+| :-- | :-- |
+| Item | One thing you own or want to buy |
+| Section | A group you define, such as Camping or Kitchen |
+| Status | Where an item stands: To buy, Owned (good), Needs repair, To replace, or Switched off |
+| Provider | A shop that sells an item, with its own link, price and stock status |
+| Library file | The JSON file that holds all your data, `LIBRARY.json` by default |
+
+## Getting started
+
+On first launch the app asks where your data lives.
+
+- **Reconnect to the last file** appears when the browser still remembers a file you linked before.
+- **Load an existing JSON file** opens a file you already have. Older files are upgraded automatically and nothing is discarded.
+- **Create a new one** asks for a name, an icon, a theme and a currency label, then starts with an empty list.
+
+When the page is served together with a `LIBRARY.json`, that file loads automatically.
+
+## Working with items
+
+Open the quick menu (the round `+` button at the bottom left) and choose **Add new item**, or press `n`. You can also click the **Add item** tile in a section.
+
+| Field | Notes |
+| :-- | :-- |
+| Name | The main name |
+| Second name or note | Optional. Useful for a local name or a model number. Text direction adapts to the script you type |
+| Images | Upload photos or paste links. Click a photo to make it the main image |
+| Providers | Add one or more shops, each with a link, a price and a stock flag. The active provider feeds the card's price and stock. Switch it from the card at any time |
+| Price | Used only when there are no providers |
+| Quantity | Multiplies the price in the totals |
+| Section | Which section the item belongs to |
+| Acquired on | Filled in automatically when you mark the item as owned |
+| Condition | Good, Repair or Replace |
+
+On a card you can also add **extra costs** such as shipping or repair, apply a **discount** as a percentage or a fixed amount, choose how you plan to pay (cash or instalment plans), and record weight, packed size and custom spec fields.
+
+### Status
+
+- The chip next to **Edit** flips an item between To buy and Owned.
+- Click the status chip on an owned item to cycle through good, needs repair and to replace.
+- The On/Off switch in the card corner keeps an item on the list without planning to buy it. Switched-off items are excluded from totals and from the shopping list.
+- Star an item that is in To buy to pin it to the top of its section.
+
+## Sections and status groups
+
+Create sections from the quick menu with **Add new section**. Drag the grip handle on a section to reorder sections. Drag a card to reorder items, or drop it onto a status group such as Needs repair to change its status. You can collapse a single status group, or every group at once with **Collapse all**.
+
+## Totals
+
+The cards at the top show owned value, value still to buy, overall total, extra costs, discount total, items needing attention, total weight and total volume. The weight and volume cards tell you how many items are missing data. Use the display settings button next to **Collapse all** to choose which cards are visible and how volume is calculated.
+
+## Filters, sorting and search
+
+Open **Filters & sorting** or press `/` to jump to search. You can filter by text, price range and status, show or hide switched-off items, and sort items and sections by different criteria. Your choices are saved in the library file, so they come back next time.
+
+## Select mode
+
+Click **Select items** to tick several cards. The bar at the bottom lets you mark them as owned, move them to another section, set a status, delete them, clear the selection or leave select mode.
+
+## Undo, redo and history
+
+After a deletion or a quick status change, a toast offers **Undo** for a few seconds. Independently of that, press `z` to undo and `Shift` + `z` to redo. **Hotkeys** also opens the full action history.
+
+## Keyboard shortcuts
+
+Defaults:
+
+| Key | Action |
+| :-: | :-- |
+| `/` | Jump to search |
+| `n` | Add an item |
+| `z` | Undo |
+| `Shift` + `z` | Redo |
+
+Open **Hotkeys** to add your own. Each shortcut can run any action in the list: search and filters, adding items and sections, card actions (edit, delete, star, change status, change quantity, open the shop link), selection, scrolling and jumping between sections, opening the shopping list, toggling dark mode, saving, linking a file, and opening help or the history. Shortcuts that browsers reserve, such as `Ctrl` + `T`, cannot be assigned. Shortcuts are stored in your browser, not in the library file.
+
+## Shopping list
+
+**Shopping list** collects everything that is switched on and not yet owned.
+
+- Choose which columns appear: names, picture, shop link, weight, dimensions, quantity, price per unit, extra costs and total.
+- Choose a layout: tick boxes, grouping by section, totals at the bottom.
+- Choose how a link is shown: the full link or only the shop's domain.
+- Output with **Print**, **Copy as text**, **Download CSV** or **Download page**. The downloaded page is a standalone HTML file you can send to someone.
+
+## Reminders
+
+The bell in the quick menu lists items that have been in To buy or Needs repair for 30 days or more, so nothing gets forgotten. The badge on the bell shows how many there are.
+
+## Import and export
+
+The quick menu offers:
+
+- **Export JSON** and **Import JSON**
+- **Export inventory as CSV**
+- **Reload from file**, which discards what is on screen and reads the linked file again
+- **Reset all acquired**, which turns every owned item back into To buy
+
+## Photos
+
+Photos you upload are resized and embedded in the JSON. For a large library, use **Move images out of the JSON into a folder** in the quick menu. Choose the folder that contains `index.html` and the app writes the pictures to `images/` and replaces the embedded copies with relative paths. This needs a Chromium browser. Commit the `images/` folder together with `LIBRARY.json` when you publish.
+
+## Saving
+
+Edits are saved about half a second after you stop typing. What happens depends on your browser:
+
+| Situation | Behaviour |
+| :-- | :-- |
+| File linked (Chromium) | Changes are written straight into the file. The note beside the link button shows the last save time |
+| Not linked | Changes are autosaved in this browser. Use **Save changes** to download an updated `LIBRARY.json` |
+| File changed outside the page | You are asked whether to keep your version or load the file |
+| Autosave found at startup | You are asked whether to restore it or keep the file as it is |
+
+## Appearance
+
+The switch at the top right toggles light and dark. The theme (Azure, Emerald, Crimson, Violet or Mono), the icon, the name and the currency label are set in the title editor (the pencil next to the name) and are stored in the library file.

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+<title id="t">Inventory</title><desc id="d">Single-file, offline-first inventory tracker</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ea8"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs>
+<rect width="1280" height="320" rx="24" fill="url(#g)"/>
+<g opacity=".12" fill="none" stroke="#fff" stroke-width="2"><path d="M900 40l90-50 90 50v100l-90 50-90-50z"/><path d="M900 40l90 50 90-50M990 90v100"/><path d="M1090 190l70-40 70 40v80l-70 40-70-40z"/><path d="M1090 190l70 40 70-40M1160 230v80"/></g>
+<rect x="72" y="88" width="96" height="96" rx="24" fill="#fff"/>
+<path d="M96 122l24-14 24 14v28l-24 14-24-14z" fill="none" stroke="#1d4ea8" stroke-width="7" stroke-linejoin="round"/><path d="M96 122l24 14 24-14M120 136v28" fill="none" stroke="#1d4ea8" stroke-width="7" stroke-linejoin="round"/>
+<text x="196" y="150" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#fff" letter-spacing="1">Inventory</text>
+<text x="198" y="196" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" fill="#fff" opacity=".92">One HTML file. Your gear, your prices, your data.</text>
+<text x="198" y="246" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" fill="#fff" opacity=".75" letter-spacing="3">OFFLINE-FIRST  ·  NO ACCOUNT  ·  NO BUILD STEP</text>
+</svg>

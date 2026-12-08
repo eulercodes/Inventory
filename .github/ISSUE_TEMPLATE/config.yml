@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/eulercodes/Inventory/tree/main/docs
+    about: The user guide and troubleshooting page answer most questions.

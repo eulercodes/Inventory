@@ -1,0 +1,572 @@
+{
+  "version": 8,
+  "title": "Trail & Workshop Inventory",
+  "emoji": "🏕️",
+  "theme": "ocean",
+  "mode": "light",
+  "currency": "USD",
+  "categories": [
+    "Camping",
+    "Kitchen",
+    "Workshop",
+    "Electronics"
+  ],
+  "paymentMethods": [
+    {
+      "id": "pm-installments",
+      "name": "Installments",
+      "logoUrl": ""
+    },
+    {
+      "id": "pm-credit",
+      "name": "Store credit",
+      "logoUrl": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "item-tent",
+      "category": "Camping",
+      "nameEn": "2-Person Backpacking Tent",
+      "count": 1,
+      "images": [
+        "images/tent.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 0,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Trailhead UL2",
+      "providers": [
+        {
+          "id": "p-tent-1",
+          "url": "https://example.com/shop/trailhead-ul2",
+          "price": 289,
+          "inStock": true
+        },
+        {
+          "id": "p-tent-2",
+          "url": "https://example.org/outdoor/ul2-tent",
+          "price": 265,
+          "inStock": false
+        }
+      ],
+      "primaryProviderId": "p-tent-1",
+      "acquiredAt": "2026-05-11",
+      "condition": "good",
+      "conditionAt": "2026-05-11",
+      "specs": {
+        "weightKg": 1.3,
+        "packed": {
+          "l": 46,
+          "w": 14,
+          "h": 14
+        }
+      }
+    },
+    {
+      "id": "item-bag",
+      "category": "Camping",
+      "nameEn": "Down Sleeping Bag, -5°C",
+      "count": 1,
+      "images": [
+        "images/sleeping-bag.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 1,
+      "pinned": false,
+      "addedAt": "2026-03-01",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Summit 600",
+      "providers": [
+        {
+          "id": "p-bag-1",
+          "url": "https://example.com/shop/summit-600",
+          "price": 219,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-bag-1",
+      "acquiredAt": "2026-03-02",
+      "condition": "repair",
+      "conditionAt": "2026-03-02"
+    },
+    {
+      "id": "item-mat",
+      "category": "Camping",
+      "nameEn": "Insulated Sleeping Mat",
+      "count": 1,
+      "images": [
+        "images/sleeping-mat.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 2,
+      "pinned": true,
+      "addedAt": "2026-10-02",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "AirCore R4.2",
+      "providers": [
+        {
+          "id": "p-mat-1",
+          "url": "https://example.com/shop/aircore",
+          "price": 94,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-mat-1",
+      "specs": {
+        "weightKg": 0.45
+      }
+    },
+    {
+      "id": "item-pack",
+      "category": "Camping",
+      "nameEn": "55 L Hiking Backpack",
+      "count": 1,
+      "images": [
+        "images/backpack.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 3,
+      "pinned": false,
+      "addedAt": "2026-10-20",
+      "purchase": {
+        "cash": false,
+        "bnpl": [
+          "pm-installments"
+        ]
+      },
+      "extraCosts": [],
+      "nameFa": "Ridge 55",
+      "providers": [
+        {
+          "id": "p-pack-1",
+          "url": "https://example.com/shop/ridge-55",
+          "price": 179,
+          "inStock": true
+        },
+        {
+          "id": "p-pack-2",
+          "url": "https://example.org/bags/ridge-55",
+          "price": 169,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-pack-1",
+      "discount": {
+        "type": "percent",
+        "value": 15
+      }
+    },
+    {
+      "id": "item-filter",
+      "category": "Camping",
+      "nameEn": "Squeeze Water Filter",
+      "count": 2,
+      "images": [
+        "images/water-filter.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 4,
+      "pinned": false,
+      "addedAt": "2025-09-10",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "ClearFlow",
+      "providers": [
+        {
+          "id": "p-filter-1",
+          "url": "https://example.com/shop/clearflow",
+          "price": 39,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-filter-1",
+      "acquiredAt": "2025-09-12",
+      "condition": "replace",
+      "conditionAt": "2025-09-12"
+    },
+    {
+      "id": "item-lamp",
+      "category": "Camping",
+      "nameEn": "Rechargeable Headlamp",
+      "count": 2,
+      "images": [
+        "images/headlamp.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 5,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Beam 400",
+      "providers": [
+        {
+          "id": "p-lamp-1",
+          "url": "https://example.com/shop/beam-400",
+          "price": 42,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-lamp-1",
+      "acquiredAt": "2026-06-20",
+      "condition": "good",
+      "conditionAt": "2026-06-20"
+    },
+    {
+      "id": "item-stove",
+      "category": "Kitchen",
+      "nameEn": "Canister Camp Stove",
+      "count": 1,
+      "images": [
+        "images/stove.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 6,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "PocketBurn",
+      "providers": [
+        {
+          "id": "p-stove-1",
+          "url": "https://example.com/shop/pocketburn",
+          "price": 58,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-stove-1",
+      "acquiredAt": "2026-04-18",
+      "condition": "good",
+      "conditionAt": "2026-04-18"
+    },
+    {
+      "id": "item-kettle",
+      "category": "Kitchen",
+      "nameEn": "Titanium Kettle 0.9 L",
+      "count": 1,
+      "images": [
+        "images/kettle.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 7,
+      "pinned": false,
+      "addedAt": "2026-09-30",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [
+        {
+          "id": "c-ship-1",
+          "label": "Shipping",
+          "amount": 9
+        }
+      ],
+      "nameFa": "Ti-Pot",
+      "providers": [
+        {
+          "id": "p-kettle-1",
+          "url": "https://example.com/shop/ti-pot",
+          "price": 64,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-kettle-1"
+    },
+    {
+      "id": "item-pan",
+      "category": "Kitchen",
+      "nameEn": "Cast Iron Skillet 26 cm",
+      "count": 1,
+      "images": [
+        "images/pan.svg"
+      ],
+      "checked": true,
+      "enabled": false,
+      "order": 8,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Forge 26",
+      "providers": [
+        {
+          "id": "p-pan-1",
+          "url": "https://example.com/shop/forge-26",
+          "price": 47,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-pan-1",
+      "acquiredAt": "2025-12-24",
+      "condition": "good",
+      "conditionAt": "2025-12-24"
+    },
+    {
+      "id": "item-knife",
+      "category": "Kitchen",
+      "nameEn": "Chef's Knife 20 cm",
+      "count": 1,
+      "images": [
+        "images/knife.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 9,
+      "pinned": false,
+      "addedAt": "2026-11-12",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Santoku 20",
+      "providers": [
+        {
+          "id": "p-knife-1",
+          "url": "https://example.com/shop/santoku",
+          "price": 85,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-knife-1"
+    },
+    {
+      "id": "item-drill",
+      "category": "Workshop",
+      "nameEn": "Cordless Drill 18 V",
+      "count": 1,
+      "images": [
+        "images/drill.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 10,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "DriveMax 18",
+      "providers": [
+        {
+          "id": "p-drill-1",
+          "url": "https://example.com/shop/drivemax",
+          "price": 129,
+          "inStock": true
+        },
+        {
+          "id": "p-drill-2",
+          "url": "https://example.org/tools/drivemax",
+          "price": 119,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-drill-1",
+      "acquiredAt": "2026-01-15",
+      "condition": "good",
+      "conditionAt": "2026-01-15",
+      "specs": {
+        "weightKg": 1.6
+      }
+    },
+    {
+      "id": "item-saw",
+      "category": "Workshop",
+      "nameEn": "Folding Pull Saw",
+      "count": 1,
+      "images": [
+        "images/saw.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 11,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Kataba 240",
+      "providers": [
+        {
+          "id": "p-saw-1",
+          "url": "https://example.com/shop/kataba",
+          "price": 27,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-saw-1",
+      "acquiredAt": "2026-02-09",
+      "condition": "good",
+      "conditionAt": "2026-02-09"
+    },
+    {
+      "id": "item-meter",
+      "category": "Electronics",
+      "nameEn": "Digital Multimeter",
+      "count": 1,
+      "images": [
+        "images/multimeter.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 12,
+      "pinned": true,
+      "addedAt": "2026-10-08",
+      "purchase": {
+        "cash": false,
+        "bnpl": [
+          "pm-installments",
+          "pm-credit"
+        ]
+      },
+      "extraCosts": [],
+      "nameFa": "TrueRMS 117",
+      "providers": [
+        {
+          "id": "p-meter-1",
+          "url": "https://example.com/shop/truerms",
+          "price": 74,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-meter-1"
+    },
+    {
+      "id": "item-iron",
+      "category": "Electronics",
+      "nameEn": "Temperature-Controlled Soldering Iron",
+      "count": 1,
+      "images": [
+        "images/soldering-iron.svg"
+      ],
+      "checked": true,
+      "enabled": true,
+      "order": 13,
+      "pinned": false,
+      "addedAt": "2026-09-14",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "HotPen 70",
+      "providers": [
+        {
+          "id": "p-iron-1",
+          "url": "https://example.com/shop/hotpen",
+          "price": 52,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-iron-1",
+      "acquiredAt": "2026-07-07",
+      "condition": "good",
+      "conditionAt": "2026-07-07"
+    },
+    {
+      "id": "item-bank",
+      "category": "Electronics",
+      "nameEn": "20,000 mAh Power Bank",
+      "count": 1,
+      "images": [
+        "images/power-bank.svg"
+      ],
+      "checked": false,
+      "enabled": true,
+      "order": 14,
+      "pinned": false,
+      "addedAt": "2026-11-20",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [
+        {
+          "id": "c-cable",
+          "label": "USB-C cable",
+          "amount": 8
+        }
+      ],
+      "nameFa": "Volt 20K",
+      "providers": [
+        {
+          "id": "p-bank-1",
+          "url": "https://example.com/shop/volt-20k",
+          "price": 45,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-bank-1"
+    },
+    {
+      "id": "item-camera",
+      "category": "Electronics",
+      "nameEn": "Compact Trail Camera",
+      "count": 1,
+      "images": [
+        "images/camera.svg"
+      ],
+      "checked": false,
+      "enabled": false,
+      "order": 15,
+      "pinned": false,
+      "addedAt": "2026-08-15",
+      "purchase": {
+        "cash": true,
+        "bnpl": []
+      },
+      "extraCosts": [],
+      "nameFa": "Scout 4K",
+      "providers": [
+        {
+          "id": "p-cam-1",
+          "url": "https://example.com/shop/scout-4k",
+          "price": 159,
+          "inStock": true
+        }
+      ],
+      "primaryProviderId": "p-cam-1"
+    }
+  ]
+}
