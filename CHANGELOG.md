@@ -2,6 +2,23 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.0.2] - 2026-12-09
+
+Maintenance release. The app itself is unchanged since 1.0.1, so existing libraries and browser storage are unaffected.
+
+### Added
+
+- Browser regression suite (`npm test`, 16 tests) covering boot, totals, item operations, autosave, import and export, shopping list, bulk actions and mobile layout
+- Redesign baseline record and product card audit in `docs/redesign/`
+- Release workflow that publishes a GitHub release from the changelog when a `v*` tag is pushed
+- `npm run check` now verifies that `package.json` and the changelog agree on the version
+
+### Fixed
+
+- Copyright holder name in `LICENSE`
+
 ## [1.0.1] - 2026-12-08
 
 ### Changed
@@ -35,3 +52,8 @@ First public release.
 
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
+
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/eulercodes/Inventory/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/eulercodes/Inventory/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/eulercodes/Inventory/releases/tag/v1.0.0

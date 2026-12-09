@@ -56,6 +56,11 @@ function checkLibrary(path) {
 checkLibrary("LIBRARY.json");
 checkLibrary("examples/LIBRARY.sample.json");
 
+const pkg = JSON.parse(read("package.json"));
+const released = (read("CHANGELOG.md").match(/^## \[(\d+\.\d+\.\d+)\]/m) || [])[1];
+if (!/^\d+\.\d+\.\d+$/.test(pkg.version || "")) fail("package.json: missing or invalid version");
+else if (pkg.version !== released) fail(`package.json version ${pkg.version} does not match latest changelog release ${released}`);
+
 try {
   const manifest = JSON.parse(read("manifest.webmanifest"));
   for (const icon of manifest.icons || []) {

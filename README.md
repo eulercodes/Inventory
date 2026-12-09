@@ -147,6 +147,7 @@ Nothing is uploaded anywhere. The page only requests its own `LIBRARY.json` from
 | [Deployment](docs/DEPLOYMENT.md) | GitHub Pages, other static hosts, custom domains |
 | [Architecture](docs/ARCHITECTURE.md) | How the single file is organised, storage keys, design decisions |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Common problems and fixes |
+| [Redesign notes](docs/redesign/BASELINE.md) | Baseline record and card audit for the workspaces redesign |
 | [Changelog](CHANGELOG.md) | Release notes |
 
 ## Project layout
@@ -163,6 +164,7 @@ Inventory/
 ├── docs/                   User guide, data format, architecture, deployment
 ├── examples/               Standalone copy of the sample library
 ├── scripts/                check.mjs (validation) and build.mjs (Pages build)
+├── tests/                  Browser regression suite and fixtures
 └── .github/                Workflows, issue and pull request templates
 ```
 

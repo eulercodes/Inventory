@@ -1,0 +1,5 @@
+[
+  { "name": "Legacy Tent", "category": "Camping", "price": 120, "shop": "https://example.com/tent", "acquired": true, "status": "broken", "count": 1 },
+  { "name": "Legacy Stove", "category": "Camping", "price": 40, "count": 2 },
+  { "name": "Legacy Drill", "category": "Tools", "price": 99, "acquired": true }
+]
