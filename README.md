@@ -39,6 +39,8 @@ Track each item with photos, several shops per item, prices, quantities, extra c
 **Tracking**
 
 - Items grouped into sections and into status groups: To buy, Owned (good), Needs repair, To replace, Switched off
+- Compact cards that show price, quantity, total and status, with details on demand and one actions menu
+- Clear status colors: green for owned, amber for attention, red for destructive actions and replacements
 - Several photos per item, with a lightbox and a main image
 - Several providers per item, each with its own link, price and stock status
 - Quantity, extra costs (shipping, repair, customs), percentage or fixed discounts
@@ -79,9 +81,13 @@ Track each item with photos, several shops per item, prices, quantities, extra c
 | :---: | :---: |
 | <img src="assets/screenshots/item-editor.png" alt="Item editor dialog"> | <img src="assets/screenshots/filters.png" alt="Filters and sorting dialog"> |
 
-| Reminders | Hotkeys |
+| Card menu | Reminders |
 | :---: | :---: |
-| <img src="assets/screenshots/reminders.png" alt="Reminders dialog"> | <img src="assets/screenshots/hotkeys.png" alt="Hotkeys dialog"> |
+| <img src="assets/screenshots/card-menu.png" alt="Product card with its actions menu open"> | <img src="assets/screenshots/reminders.png" alt="Reminders dialog"> |
+
+| Hotkeys |
+| :---: |
+| <img src="assets/screenshots/hotkeys.png" alt="Hotkeys dialog" width="50%"> |
 
 <p align="center">
   <img src="assets/screenshots/themes.png" alt="The five built-in themes" width="100%">

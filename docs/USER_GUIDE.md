@@ -56,13 +56,19 @@ Open the quick menu (the round `+` button at the bottom left) and choose **Add n
 | Acquired on | Filled in automatically when you mark the item as owned |
 | Condition | Good, Repair or Replace |
 
-On a card you can also add **extra costs** such as shipping or repair, apply a **discount** as a percentage or a fixed amount, choose how you plan to pay (cash or instalment plans), and record weight, packed size and custom spec fields.
+### The card
+
+A card shows the photo, name, price, quantity, line total and status. Warning badges appear only when something needs attention: Out of stock, No price, Needs repair, To replace, Instalments and Switched off. Price and quantity are editable right on the card.
+
+Click a card, or its **Details** button, to expand it. The expanded area holds the acquisition date and condition, payment method and stock chips, extra costs such as shipping or repair, a discount as a percentage or fixed amount, and the provider picker.
+
+The **⋯** menu on a card has **Edit**, **Specifications** (weight, packed size and custom fields), **Open shop**, **Count in totals** (the on and off switch) and **Delete**. It works with the keyboard: arrow keys move, Escape closes.
 
 ### Status
 
 - The chip next to **Edit** flips an item between To buy and Owned.
 - Click the status chip on an owned item to cycle through good, needs repair and to replace.
-- The On/Off switch in the card corner keeps an item on the list without planning to buy it. Switched-off items are excluded from totals and from the shopping list.
+- **Count in totals** in the card menu keeps an item on the list without planning to buy it. Switched-off items are excluded from totals and from the shopping list.
 - Star an item that is in To buy to pin it to the top of its section.
 
 ## Sections and status groups
@@ -79,7 +85,7 @@ Open **Filters & sorting** or press `/` to jump to search. You can filter by tex
 
 ## Select mode
 
-Click **Select items** to tick several cards. The bar at the bottom lets you mark them as owned, move them to another section, set a status, delete them, clear the selection or leave select mode.
+Click **Select items**, or hold `Ctrl`, `Cmd` or `Shift` while clicking a card, to start selecting. Then tick several cards. The bar at the bottom lets you mark them as owned, move them to another section, set a status, delete them, clear the selection or leave select mode.
 
 ## Undo, redo and history
 

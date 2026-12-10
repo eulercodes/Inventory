@@ -1,5 +1,7 @@
 # Product card audit
 
+Status: implemented in 1.1.0. Decisions taken: clicking the card expands details, price stays editable inline, and the on and off switch lives in the card menu as Count in totals. Cards are now about 360 px tall at rest.
+
 Measured on the sample library at 1440 px wide. Every control below is rendered on every card.
 
 ## Size

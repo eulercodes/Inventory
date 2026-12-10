@@ -301,7 +301,7 @@
           "id": "p-kettle-1",
           "url": "https://example.com/shop/ti-pot",
           "price": 64,
-          "inStock": true
+          "inStock": false
         }
       ],
       "primaryProviderId": "p-kettle-1"

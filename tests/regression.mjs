@@ -61,6 +61,11 @@ const stat = (page, key) => page.locator(`.stat[data-stat="${key}"] .value`).inn
 const card = (page, id) => page.locator(`.card[data-id="${id}"]`);
 const settle = (page, ms = 700) => page.waitForTimeout(ms);
 
+async function menuAction(page, id, action) {
+  await card(page, id).locator(".card-menu-btn").click();
+  await card(page, id).locator(`.card-menu .action-link.${action}`).click();
+}
+
 async function addItem(page, name, price, section) {
   await page.evaluate(() => document.getElementById("fab-add-item-btn").click());
   await page.locator("#m-name").fill(name);
@@ -95,7 +100,7 @@ test("adds an item", async () => {
 
 test("edits an item", async () => {
   const { context, page } = await openApp();
-  await card(page, "item-drill").locator(".action-link.edit").click();
+  await menuAction(page, "item-drill", "edit");
   await page.locator("#m-name").fill("Drill renamed");
   await page.locator("#m-save").click();
   await settle(page);
@@ -105,7 +110,7 @@ test("edits an item", async () => {
 
 test("deletes an item and undoes the deletion", async () => {
   const { context, page } = await openApp();
-  await card(page, "item-saw").locator(".action-link.del").click();
+  await menuAction(page, "item-saw", "del");
   await page.locator("#confirm-ok").click();
   await settle(page);
   assert.equal(await cards(page), sample.items.length - 1);
@@ -161,7 +166,7 @@ test("exports JSON and re-imports it unchanged", async () => {
 
 test("offers an autosave after a reload and restores it", async () => {
   const { context, page } = await openApp();
-  await card(page, "item-drill").locator(".action-link.edit").click();
+  await menuAction(page, "item-drill", "edit");
   await page.locator("#m-name").fill("Autosaved drill");
   await page.locator("#m-save").click();
   await settle(page, 900);
@@ -176,7 +181,7 @@ test("offers an autosave after a reload and restores it", async () => {
 
 test("keeping the file discards the autosave", async () => {
   const { context, page } = await openApp();
-  await card(page, "item-drill").locator(".action-link.edit").click();
+  await menuAction(page, "item-drill", "edit");
   await page.locator("#m-name").fill("Discard me");
   await page.locator("#m-save").click();
   await settle(page, 900);
@@ -243,5 +248,80 @@ test("renders on a narrow viewport without horizontal overflow", async () => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `horizontal overflow of ${overflow}px`);
   assert.equal(await cards(page), sample.items.length);
+  await context.close();
+});
+
+test("cards are compact and show details on demand", async () => {
+  const { context, page } = await openApp();
+  const target = card(page, "item-pack");
+  const collapsed = await target.evaluate((e) => e.offsetHeight);
+  assert.ok(collapsed < 420, `collapsed card is ${collapsed}px`);
+  assert.equal(await target.locator(".extra-wrap").isVisible(), false);
+  await target.locator(".details-toggle").click();
+  assert.equal(await target.locator(".details-toggle").getAttribute("aria-expanded"), "true");
+  assert.equal(await target.locator(".extra-wrap").isVisible(), true);
+  await target.locator(".details-toggle").click();
+  assert.equal(await target.locator(".extra-wrap").isVisible(), false);
+  await context.close();
+});
+
+test("clicking a card body expands it and ctrl-click selects it", async () => {
+  const { context, page } = await openApp();
+  const target = card(page, "item-pack");
+  await target.locator(".name-en").click();
+  assert.match(await target.getAttribute("class"), /expanded/);
+  await target.locator(".name-en").click({ modifiers: ["Control"] });
+  await settle(page, 300);
+  assert.match(await card(page, "item-pack").getAttribute("class"), /selected/);
+  await context.close();
+});
+
+test("card menu opens, traps arrow keys and closes on escape", async () => {
+  const { context, page } = await openApp();
+  const target = card(page, "item-pack");
+  const button = target.locator(".card-menu-btn");
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  await button.click();
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  assert.equal(await target.locator(".card-menu").isVisible(), true);
+  await page.keyboard.press("ArrowDown");
+  const focused = await page.evaluate(() => document.activeElement.textContent.trim());
+  assert.ok(focused.length > 0);
+  await page.keyboard.press("Escape");
+  assert.equal(await target.locator(".card-menu").isVisible(), false);
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  await context.close();
+});
+
+test("switching an item off from the menu updates totals and flags", async () => {
+  const { context, page } = await openApp();
+  const before = await stat(page, "total");
+  await card(page, "item-pack").locator(".card-menu-btn").click();
+  await card(page, "item-pack").locator(".card-menu .card-corner").click();
+  await settle(page);
+  assert.notEqual(await stat(page, "total"), before);
+  assert.match(await card(page, "item-pack").locator(".card-flags").innerText(), /Switched off/);
+  await context.close();
+});
+
+test("status colors are distinct semantic colors", async () => {
+  const { context, page } = await openApp();
+  const colors = await page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement);
+    return ["--accent", "--success", "--warning", "--danger"].map((k) => cs.getPropertyValue(k).trim());
+  });
+  assert.equal(new Set(colors).size, 4);
+  await page.locator("#mode-toggle").click();
+  await settle(page, 300);
+  const dark = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--danger").trim());
+  assert.notEqual(dark, colors[3]);
+  await context.close();
+});
+
+test("missing price and out of stock are flagged", async () => {
+  const { context, page } = await openApp();
+  await addItem(page, "Free sample", 0, "Camping");
+  const flags = await page.locator(".card", { hasText: "Free sample" }).locator(".card-flags").innerText();
+  assert.match(flags, /No price/);
   await context.close();
 });

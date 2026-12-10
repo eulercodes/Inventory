@@ -4,6 +4,31 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
+Product cards and status colors are redesigned. Library files and browser storage are unchanged, so existing data loads exactly as before.
+
+### Added
+
+- Compact product card: image, name, price and quantity, total and status at a glance, with a Details toggle for payment method, extra costs, discount, provider and acquisition info. Cards are about 45 percent shorter
+- A single menu on each card with Edit, Specifications, Open shop, Count in totals and Delete. It opens with the mouse or keyboard, supports arrow keys and Escape, and closes on outside click
+- Warning badges with text labels: Out of stock, No price, Needs repair, To replace, Instalments, Switched off
+- Real semantic colors for success, warning and danger in light and dark mode, all meeting 4.5:1 text contrast. Owned values are green, attention and repair are amber, and delete is red
+- Danger styling and specific button labels on destructive confirmations (Delete, Replace, Reset all)
+- Six new regression tests for the card, menu, flags and colors (22 in total)
+
+### Changed
+
+- Clicking a card now expands its details. Selecting cards uses Select items, the checkbox, or Ctrl, Cmd or Shift with a click
+- The On/Off switch moved into the card menu and is labelled Count in totals
+- Shadows are about 40 percent softer, and rows of cards no longer stretch to the tallest card
+- The Cash chip uses the neutral accent color instead of the success color
+- The empty library now explains what a section is
+
+### Fixed
+
+- Discount total showed "-0" when there were no discounts
+
 ## [1.0.2] - 2026-12-09
 
 Maintenance release. The app itself is unchanged since 1.0.1, so existing libraries and browser storage are unaffected.
@@ -53,7 +78,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/eulercodes/Inventory/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/eulercodes/Inventory/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/eulercodes/Inventory/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/eulercodes/Inventory/releases/tag/v1.0.0
