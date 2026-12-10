@@ -325,3 +325,65 @@ test("missing price and out of stock are flagged", async () => {
   assert.match(flags, /No price/);
   await context.close();
 });
+
+test("every collapsed card has the same fixed height and nothing overflows", async () => {
+  const { context, page } = await openApp();
+  const sizes = await page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => [c.offsetHeight, c.scrollHeight, c.offsetWidth]));
+  assert.equal(new Set(sizes.map((s) => s[0])).size, 1, `heights: ${[...new Set(sizes.map((s) => s[0]))]}`);
+  assert.equal(new Set(sizes.map((s) => s[2])).size, 1);
+  assert.equal(sizes.filter((s) => s[1] > s[0]).length, 0);
+  await context.close();
+});
+
+test("every expanded card has the same fixed height", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.querySelectorAll(".card .details-toggle").forEach((b) => b.click()));
+  await settle(page, 400);
+  const heights = await page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => c.offsetHeight));
+  assert.equal(new Set(heights).size, 1, `heights: ${[...new Set(heights)]}`);
+  const collapsed = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-h")));
+  assert.ok(heights[0] > collapsed);
+  const clipped = await page.evaluate(() => [...document.querySelectorAll(".card-details")].filter((d) => d.scrollHeight > d.clientHeight).length);
+  assert.equal(clipped, 0);
+  await context.close();
+});
+
+test("long names keep the card size and are truncated", async () => {
+  const { context, page } = await openApp();
+  const long = "An extremely long item name that would normally wrap onto several lines and stretch the card";
+  await addItem(page, long, 0, "Camping");
+  const target = page.locator(".card", { hasText: "An extremely long item name" });
+  assert.equal(await target.evaluate((c) => c.offsetHeight), await card(page, "item-pack").evaluate((c) => c.offsetHeight));
+  assert.equal(await target.locator(".name-en").evaluate((e) => e.scrollWidth > e.clientWidth), true);
+  await context.close();
+});
+
+test("more than two badges collapse into a counted chip", async () => {
+  const { context, page } = await openApp();
+  const html = await page.evaluate(() => cardFlagsHtml({ enabled: false, checked: false, inStock: false, price: 0, purchase: { cash: false, bnpl: ["x"] } }));
+  assert.match(html, /flag-more/);
+  assert.match(html, /\+2/);
+  assert.equal((html.match(/class="flag /g) || []).length, 3);
+  await context.close();
+});
+
+test("form fields have a visible boundary", async () => {
+  const { context, page } = await openApp();
+  const width = await page.locator('.card[data-id="item-pack"] .price-input').evaluate((e) => getComputedStyle(e).borderTopWidth);
+  assert.equal(width, "1px");
+  await context.close();
+});
+
+test("touch devices get large targets and the same fixed card size", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await context.addInitScript(() => localStorage.setItem("gearTracker.tipsSeen.v1", "1"));
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.waitForSelector(".card");
+  const menu = await page.locator(".card-menu-btn").first().boundingBox();
+  assert.ok(menu.width >= 44 && menu.height >= 44, `menu button ${menu.width}x${menu.height}`);
+  const sizes = await page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => [c.offsetHeight, c.scrollHeight]));
+  assert.equal(new Set(sizes.map((s) => s[0])).size, 1);
+  assert.equal(sizes.filter((s) => s[1] > s[0]).length, 0);
+  await context.close();
+});

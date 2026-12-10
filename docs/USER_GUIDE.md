@@ -58,6 +58,8 @@ Open the quick menu (the round `+` button at the bottom left) and choose **Add n
 
 ### The card
 
+All cards share one fixed size, and all expanded cards share a second fixed size, so rows stay aligned. Long names are cut off with an ellipsis (the full name is in the editor), and the details area scrolls if an item has many extra costs.
+
 A card shows the photo, name, price, quantity, line total and status. Warning badges appear only when something needs attention: Out of stock, No price, Needs repair, To replace, Instalments and Switched off. Price and quantity are editable right on the card.
 
 Click a card, or its **Details** button, to expand it. The expanded area holds the acquisition date and condition, payment method and stock chips, extra costs such as shipping or repair, a discount as a percentage or fixed amount, and the provider picker.

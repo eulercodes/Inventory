@@ -4,6 +4,25 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+Fixed card sizes and an accessibility pass on the styling, guided by the UI/UX Pro Max rule set. No library or storage changes.
+
+### Added
+
+- Two fixed card sizes: every card is the same height collapsed and the same height expanded. Names, second names and badges have reserved slots, long text is truncated with an ellipsis, and the details area has a fixed height with its own scroll when it holds more than fits
+- A counted `+N` badge when an item has more than two warnings, with the full list as its accessible name
+- Details area is a keyboard-scrollable region with a short fade-in that respects reduced motion
+- Visible 1 px boundaries on form fields that meet the 3:1 non-text contrast guideline in light and dark mode
+- Touch devices get 44 px targets for the card menu, details toggle and menu items, and 40 px quantity buttons
+- Pointer cursor on cards, which now expand on click
+- Six regression tests for fixed sizes, truncation, badge overflow, field borders and touch targets (28 in total)
+
+### Changed
+
+- Interface text smaller than 12 px was raised to 12 px
+- Cards use an 8 px spacing rhythm and a shorter image
+
 ## [1.1.0] - 2026-12-10
 
 Product cards and status colors are redesigned. Library files and browser storage are unchanged, so existing data loads exactly as before.
@@ -78,7 +97,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/eulercodes/Inventory/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/eulercodes/Inventory/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/eulercodes/Inventory/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/eulercodes/Inventory/compare/v1.0.0...v1.0.1
