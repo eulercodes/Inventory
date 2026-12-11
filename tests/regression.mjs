@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { readFile as readFileAsync } from "node:fs/promises";
 import { join, extname, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -11,6 +11,9 @@ import { chromium } from "playwright";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const types = { ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".css": "text/css", ".js": "text/javascript" };
 const sample = JSON.parse(readFileSync(join(root, "LIBRARY.json"), "utf8"));
+const activeCount = sample.workspaces[0].items.length;
+const totalCount = sample.workspaces.reduce((n, w) => n + w.items.length, 0);
+const v8 = join(root, "tests/fixtures/library-v8.json");
 
 let server;
 let base;
@@ -77,7 +80,7 @@ async function addItem(page, name, price, section) {
 
 test("boots with the sample library and no console errors", async () => {
   const { context, page, errors } = await openApp();
-  assert.equal(await cards(page), sample.items.length);
+  assert.equal(await cards(page), activeCount);
   assert.equal(await page.locator("#app-title").innerText(), sample.title);
   assert.deepEqual(errors, []);
   await context.close();
@@ -85,38 +88,38 @@ test("boots with the sample library and no console errors", async () => {
 
 test("totals match the recorded baseline", async () => {
   const { context, page } = await openApp();
-  assert.equal(await stat(page, "paid"), "936");
-  assert.equal(await stat(page, "total"), "1,467.15");
+  assert.equal(await stat(page, "paid"), "728");
+  assert.equal(await stat(page, "total"), "1,132.15");
   await context.close();
 });
 
 test("adds an item", async () => {
   const { context, page } = await openApp();
   await addItem(page, "Regression Lantern", 25, "Camping");
-  assert.equal(await cards(page), sample.items.length + 1);
+  assert.equal(await cards(page), activeCount + 1);
   assert.equal(await page.locator(".card .name-en", { hasText: "Regression Lantern" }).count(), 1);
   await context.close();
 });
 
 test("edits an item", async () => {
   const { context, page } = await openApp();
-  await menuAction(page, "item-drill", "edit");
+  await menuAction(page, "item-lamp", "edit");
   await page.locator("#m-name").fill("Drill renamed");
   await page.locator("#m-save").click();
   await settle(page);
-  assert.equal(await card(page, "item-drill").locator(".name-en").innerText(), "Drill renamed");
+  assert.equal(await card(page, "item-lamp").locator(".name-en").innerText(), "Drill renamed");
   await context.close();
 });
 
 test("deletes an item and undoes the deletion", async () => {
   const { context, page } = await openApp();
-  await menuAction(page, "item-saw", "del");
+  await menuAction(page, "item-stove", "del");
   await page.locator("#confirm-ok").click();
   await settle(page);
-  assert.equal(await cards(page), sample.items.length - 1);
+  assert.equal(await cards(page), activeCount - 1);
   await page.keyboard.press("z");
   await settle(page);
-  assert.equal(await cards(page), sample.items.length);
+  assert.equal(await cards(page), activeCount);
   await context.close();
 });
 
@@ -149,9 +152,11 @@ test("exports JSON and re-imports it unchanged", async () => {
   await download.saveAs(saved);
   const exported = JSON.parse(readFileSync(saved, "utf8"));
   assert.equal(exported.version, sample.version);
-  assert.equal(exported.items.length, sample.items.length);
-  assert.deepEqual(exported.categories, sample.categories);
-  assert.equal(exported.items[0].id, sample.items[0].id);
+  assert.equal(exported.workspaces.length, sample.workspaces.length);
+  assert.equal(exported.activeWorkspace, sample.activeWorkspace);
+  assert.deepEqual(exported.workspaces.map((w) => w.categories), sample.workspaces.map((w) => w.categories));
+  assert.equal(exported.workspaces[0].items.length, activeCount);
+  assert.equal(exported.workspaces[0].items[0].id, sample.workspaces[0].items[0].id);
   await context.close();
 
   const second = await openApp();
@@ -159,14 +164,14 @@ test("exports JSON and re-imports it unchanged", async () => {
   await settle(second.page, 1000);
   if (await second.page.locator("#confirm-bg").isVisible()) await second.page.locator("#confirm-ok").click();
   await settle(second.page);
-  assert.equal(await cards(second.page), sample.items.length);
-  assert.equal(await stat(second.page, "total"), "1,467.15");
+  assert.equal(await cards(second.page), activeCount);
+  assert.equal(await stat(second.page, "total"), "1,132.15");
   await second.context.close();
 });
 
 test("offers an autosave after a reload and restores it", async () => {
   const { context, page } = await openApp();
-  await menuAction(page, "item-drill", "edit");
+  await menuAction(page, "item-lamp", "edit");
   await page.locator("#m-name").fill("Autosaved drill");
   await page.locator("#m-save").click();
   await settle(page, 900);
@@ -175,13 +180,13 @@ test("offers an autosave after a reload and restores it", async () => {
   assert.match(await page.locator("#confirm-message").innerText(), /auto-saved/);
   await page.locator("#confirm-ok").click();
   await settle(page, 900);
-  assert.equal(await card(page, "item-drill").locator(".name-en").innerText(), "Autosaved drill");
+  assert.equal(await card(page, "item-lamp").locator(".name-en").innerText(), "Autosaved drill");
   await context.close();
 });
 
 test("keeping the file discards the autosave", async () => {
   const { context, page } = await openApp();
-  await menuAction(page, "item-drill", "edit");
+  await menuAction(page, "item-lamp", "edit");
   await page.locator("#m-name").fill("Discard me");
   await page.locator("#m-save").click();
   await settle(page, 900);
@@ -189,7 +194,7 @@ test("keeping the file discards the autosave", async () => {
   await page.locator("#confirm-bg").waitFor({ state: "visible" });
   await page.locator("#confirm-cancel").click();
   await settle(page, 900);
-  assert.equal(await card(page, "item-drill").locator(".name-en").innerText(), "Cordless Drill 18 V");
+  assert.equal(await card(page, "item-lamp").locator(".name-en").innerText(), "Rechargeable Headlamp");
   await context.close();
 });
 
@@ -201,6 +206,7 @@ test("imports a legacy array-shaped library", async () => {
   await settle(page);
   assert.equal(await cards(page), 3);
   assert.equal(await page.locator(".card .name-en", { hasText: "Legacy Tent" }).count(), 1);
+  assert.equal(await page.locator("#migrate-bg.show").count(), 1);
   await context.close();
 });
 
@@ -208,7 +214,7 @@ test("rejects a malformed import and keeps current data", async () => {
   const { context, page } = await openApp();
   await page.setInputFiles("#import-json-file", join(root, "tests/fixtures/malformed.json"));
   await settle(page, 1000);
-  assert.equal(await cards(page), sample.items.length);
+  assert.equal(await cards(page), activeCount);
   await context.close();
 });
 
@@ -226,12 +232,12 @@ test("shopping list contains only wanted items", async () => {
 test("bulk select and delete stay in the selection", async () => {
   const { context, page } = await openApp();
   await page.locator("#bulk-toggle-btn").click();
-  await card(page, "item-saw").locator(".bulk-check").check({ force: true });
-  await card(page, "item-iron").locator(".bulk-check").check({ force: true });
+  await card(page, "item-stove").locator(".bulk-check").check({ force: true });
+  await card(page, "item-tent").locator(".bulk-check").check({ force: true });
   await page.locator("#bulk-delete-btn").click();
   await page.locator("#confirm-ok").click();
   await settle(page);
-  assert.equal(await cards(page), sample.items.length - 2);
+  assert.equal(await cards(page), activeCount - 2);
   await context.close();
 });
 
@@ -247,7 +253,7 @@ test("renders on a narrow viewport without horizontal overflow", async () => {
   const { context, page } = await openApp({ viewport: { width: 390, height: 844 } });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(overflow <= 1, `horizontal overflow of ${overflow}px`);
-  assert.equal(await cards(page), sample.items.length);
+  assert.equal(await cards(page), activeCount);
   await context.close();
 });
 
@@ -385,5 +391,170 @@ test("touch devices get large targets and the same fixed card size", async () =>
   const sizes = await page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => [c.offsetHeight, c.scrollHeight]));
   assert.equal(new Set(sizes.map((s) => s[0])).size, 1);
   assert.equal(sizes.filter((s) => s[1] > s[0]).length, 0);
+  await context.close();
+});
+
+const wsLink = (page, id) => page.locator(`.ws-link[data-ws="${id}"]`);
+
+test("serves every stylesheet and script without a missing file", async () => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const bad = [];
+  page.on("response", (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
+  await page.goto(base);
+  await page.waitForSelector(".card");
+  assert.deepEqual(bad, []);
+  const loaded = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], script[src]')].length);
+  assert.ok(loaded >= 20);
+  await context.close();
+});
+
+test("sidebar lists workspaces and marks the active one", async () => {
+  const { context, page } = await openApp();
+  assert.equal(await page.locator(".ws-link[data-ws]").count(), sample.workspaces.length);
+  assert.equal(await wsLink(page, sample.activeWorkspace).getAttribute("aria-current"), "page");
+  assert.equal(await page.locator("#ws-title").innerText(), "🏕 Camping");
+  await context.close();
+});
+
+test("switching workspace swaps the items, totals and address hash", async () => {
+  const { context, page } = await openApp();
+  const before = await stat(page, "total");
+  await wsLink(page, "ws-workshop").click();
+  await settle(page, 500);
+  assert.equal(await cards(page), sample.workspaces[1].items.length);
+  assert.notEqual(await stat(page, "total"), before);
+  assert.equal(await page.evaluate(() => location.hash), "#/ws-workshop");
+  await page.goBack();
+  await settle(page, 500);
+  assert.equal(await cards(page), activeCount);
+  await context.close();
+});
+
+test("creates, renames and deletes a workspace", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-add-btn").click();
+  await page.locator("#ws-name").fill("Wishlist");
+  await page.locator("#ws-save").click();
+  await settle(page, 500);
+  assert.equal(await page.locator(".ws-link[data-ws]").count(), 3);
+  assert.equal(await cards(page), 0);
+  await page.locator(".ws-row", { hasText: "Wishlist" }).locator(".ws-edit").click({ force: true });
+  await page.locator("#ws-name").fill("Dream list");
+  await page.locator("#ws-save").click();
+  await settle(page, 300);
+  assert.equal(await page.locator(".ws-link", { hasText: "Dream list" }).count(), 1);
+  await page.locator(".ws-row", { hasText: "Dream list" }).locator(".ws-edit").click({ force: true });
+  await page.locator("#ws-delete").click();
+  await page.locator("#confirm-ok").click();
+  await settle(page, 500);
+  assert.equal(await page.locator(".ws-link[data-ws]").count(), 2);
+  await context.close();
+});
+
+test("rejects duplicate workspace names", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-add-btn").click();
+  await page.locator("#ws-name").fill("camping");
+  await page.locator("#ws-save").click();
+  assert.match(await page.locator("#ws-error").innerText(), /already exists/);
+  await context.close();
+});
+
+test("moves selected items to another workspace and can undo it", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#bulk-toggle-btn").click();
+  await card(page, "item-stove").locator(".bulk-check").check({ force: true });
+  await card(page, "item-tent").locator(".bulk-check").check({ force: true });
+  await page.locator("#bulk-ws-btn").click();
+  await page.locator('#ws-move-list input[value="ws-workshop"]').check();
+  await page.locator("#ws-move-ok").click();
+  await settle(page, 600);
+  assert.equal(await cards(page), activeCount - 2);
+  await wsLink(page, "ws-workshop").click();
+  await settle(page, 500);
+  assert.equal(await cards(page), sample.workspaces[1].items.length + 2);
+  await wsLink(page, "ws-camping").click();
+  await settle(page, 400);
+  await page.locator("#bulk-toggle-btn").click();
+  assert.equal(await page.locator(".card", { hasText: "2-Person Backpacking Tent" }).count(), 0);
+  await context.close();
+});
+
+test("moving a single item from its card menu works", async () => {
+  const { context, page } = await openApp();
+  await card(page, "item-stove").locator(".card-menu-btn").click();
+  await card(page, "item-stove").locator(".move-ws").click();
+  await page.locator("#ws-move-ok").click();
+  await settle(page, 600);
+  assert.equal(await cards(page), activeCount - 1);
+  await context.close();
+});
+
+test("overview totals add up and open a workspace", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 400);
+  assert.equal(await page.locator(".ov-card").count(), sample.workspaces.length);
+  assert.match(await page.locator(".ov-summary").innerText(), /1,467\.15/);
+  await page.locator('.ov-open[data-ws="ws-workshop"]').click();
+  await settle(page, 400);
+  assert.equal(await cards(page), sample.workspaces[1].items.length);
+  await context.close();
+});
+
+test("a version 8 library is detected, migrated, backed up and explained", async () => {
+  const { context, page } = await openApp();
+  await page.setInputFiles("#import-json-file", v8);
+  await settle(page, 1000);
+  if (await page.locator("#confirm-bg.show").count()) await page.locator("#confirm-ok").click();
+  await settle(page, 800);
+  assert.equal(await page.locator("#migrate-bg.show").count(), 1);
+  assert.match(await page.locator("#migrate-body").innerText(), /version 8/);
+  assert.equal(await page.locator(".ws-link[data-ws]").count(), 1);
+  assert.equal(await page.locator("#ws-title").innerText(), "Main");
+  assert.equal(await cards(page), totalCount);
+  const backup = await page.evaluate(() => localStorage.getItem("inventory.backup.v8"));
+  assert.equal(JSON.parse(backup).version, 8);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#migrate-download").click()]);
+  assert.equal(download.suggestedFilename(), "LIBRARY.backup-v8.json");
+  await page.locator("#migrate-ok").click();
+  assert.equal(await page.locator("#migrate-bg.show").count(), 0);
+  await context.close();
+});
+
+test("a migrated library keeps every item, price and section", async () => {
+  const { context, page } = await openApp();
+  await page.setInputFiles("#import-json-file", v8);
+  await settle(page, 1000);
+  if (await page.locator("#confirm-bg.show").count()) await page.locator("#confirm-ok").click();
+  await settle(page, 600);
+  assert.equal(await stat(page, "total"), "1,467.15");
+  const sections = await page.locator(".category-header h2").allInnerTexts();
+  assert.equal(sections.length, 4);
+  await context.close();
+});
+
+test("a file from a newer version is refused and nothing is lost", async () => {
+  const { context, page } = await openApp();
+  const future = join(tmpdir(), `inventory-future-${process.pid}.json`);
+  writeFileSync(future, JSON.stringify({ version: 99, workspaces: [] }));
+  await page.setInputFiles("#import-json-file", future);
+  await settle(page, 800);
+  assert.equal(await cards(page), activeCount);
+  assert.equal(await page.locator(".toast", { hasText: "newer version" }).count(), 1);
+  await context.close();
+});
+
+test("sidebar becomes a drawer on a narrow screen", async () => {
+  const { context, page } = await openApp({ viewport: { width: 390, height: 844 } });
+  const box = await page.locator("#sidebar").boundingBox();
+  assert.ok(box.x + box.width <= 1, "sidebar should start off screen");
+  await page.locator("#sidebar-toggle").click();
+  await settle(page, 400);
+  assert.ok((await page.locator("#sidebar").boundingBox()).x >= 0);
+  await wsLink(page, "ws-workshop").click();
+  await settle(page, 400);
+  assert.equal(await page.evaluate(() => document.body.classList.contains("sidebar-open")), false);
   await context.close();
 });

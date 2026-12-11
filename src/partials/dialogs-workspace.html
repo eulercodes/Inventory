@@ -1,0 +1,41 @@
+<div class="modal-bg" id="ws-bg" role="dialog" aria-modal="true" aria-labelledby="ws-dialog-title">
+  <div class="modal">
+    <h3 id="ws-dialog-title">New workspace</h3>
+    <p class="sub">A workspace is a separate list with its own sections, items and view settings, for example Camping, Workshop or Wishlist.</p>
+    <div class="field">
+      <label for="ws-name">Name</label>
+      <input type="text" id="ws-name" maxlength="60" autocomplete="off" placeholder="e.g. Workshop">
+    </div>
+    <div class="field">
+      <label for="ws-emoji">Icon (optional)</label>
+      <input type="text" id="ws-emoji" maxlength="4" autocomplete="off" placeholder="e.g. 🛠️">
+    </div>
+    <p class="form-error" id="ws-error" role="alert"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn warn push-left" id="ws-delete" hidden>Delete</button>
+      <button type="button" class="btn" id="ws-duplicate" hidden>Duplicate</button>
+      <button type="button" class="btn" id="ws-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="ws-save">Save</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="ws-move-bg" role="dialog" aria-modal="true" aria-labelledby="ws-move-title">
+  <div class="modal">
+    <h3 id="ws-move-title">Move items to…</h3>
+    <div class="ws-move-list" id="ws-move-list"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="ws-move-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="ws-move-ok">Move</button>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="migrate-bg" role="dialog" aria-modal="true" aria-labelledby="migrate-title">
+  <div class="modal migrate-modal">
+    <h3 id="migrate-title">Your library was upgraded</h3>
+    <div class="migrate-body" id="migrate-body"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn push-left" id="migrate-download" hidden>Download backup</button>
+      <button type="button" class="btn primary" id="migrate-ok">Got it</button>
+    </div>
+  </div>
+</div>

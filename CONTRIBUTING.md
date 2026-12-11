@@ -4,10 +4,12 @@ Thanks for helping improve Inventory.
 
 ## Ground rules
 
-- Keep the app a single `index.html` with no runtime dependencies and no network requests of its own.
+- Keep the app free of runtime dependencies and of network requests of its own. It must keep working from `file://`, so use plain classic scripts and linked stylesheets, not ES modules.
 - Do not break existing library files. Loading an older file must keep working and must not lose data.
 - Do not rename browser storage keys. See [Architecture](docs/ARCHITECTURE.md#storage).
 - Keep the code free of comments, as it is now. Explain intent through names and structure, and put longer explanations in `docs/`.
+- New scripts go into `js/` with the next number and must also be added to `src/partials/scripts.html`. Keep the load order in mind (see [Architecture](docs/ARCHITECTURE.md#files)).
+- Style with the tokens in `css/tokens.css`. Do not hard-code colors.
 
 ## Setup
 
@@ -18,11 +20,11 @@ npm install
 npm run serve
 ```
 
-Open <http://localhost:8000>. Edit `index.html` and reload.
+Open <http://localhost:8000>. Edit the markup in `src/`, the styles in `css/` and the scripts in `js/`, run `npm run build:html` whenever you change anything in `src/`, and reload.
 
 ## Before you open a pull request
 
-1. Run `npm run check`.
+1. Run `npm run build:html`, then `npm run check`.
 2. Run `npm run build` and confirm it finishes.
 3. Run `npx playwright install chromium` once, then `npm test`.
 4. Test in a Chromium browser and in Firefox or Safari. File linking is Chromium only.

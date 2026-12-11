@@ -1,0 +1,54 @@
+<div class="modal-bg" id="setup-bg" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+  <div class="modal setup-modal">
+    <div id="setup-step-load">
+      <h3 id="setup-title">Welcome</h3>
+      <p class="sub">This page keeps everything in one JSON file that lives next to it. Start by loading yours, or create a new one.</p>
+      <div class="choice-row">
+        <button type="button" class="choice" id="setup-reconnect" hidden>
+          <span class="t" id="setup-reconnect-title">Reconnect to the last file</span>
+          <span class="d">Your browser still remembers it; one click restores access without picking it again.</span>
+        </button>
+        <button type="button" class="choice" id="setup-load">
+          <span class="t">Load an existing JSON file</span>
+          <span class="d" id="setup-load-desc">Pick the file you already have. Older files are upgraded automatically, nothing is thrown away.</span>
+        </button>
+        <button type="button" class="choice" id="setup-create">
+          <span class="t">Create a new one</span>
+          <span class="d">Name your tracker and start with an empty list.</span>
+        </button>
+      </div>
+      <p class="setup-note" id="setup-why"></p>
+    </div>
+
+    <div id="setup-step-name" hidden>
+      <h3 id="setup-name-title">Name your tracker</h3>
+      <p class="sub">This is stored inside the JSON file, so you are only asked once.</p>
+      <div class="field">
+        <label for="setup-name">Tracker name</label>
+        <input type="text" id="setup-name" maxlength="70" placeholder="e.g. Kitchen Inventory" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="setup-emoji">Icon</label>
+        <div class="emoji-field">
+          <input type="text" id="setup-emoji" maxlength="4" placeholder="None" autocomplete="off">
+          <div class="emoji-row" id="emoji-row"></div>
+        </div>
+        <span class="hint">Shown next to the name, in the tab, and stored in the file.</span>
+      </div>
+      <div class="field">
+        <label id="theme-label">Theme</label>
+        <div class="theme-row" id="theme-row" role="radiogroup" aria-labelledby="theme-label"></div>
+        <span class="hint">Every theme comes in a light and a dark version; the switch at the top right chooses which one you see. Stored in the file.</span>
+      </div>
+      <div class="field">
+        <label for="setup-currency">Currency / unit label</label>
+        <input type="text" id="setup-currency" maxlength="16" placeholder="Toman" autocomplete="off">
+        <span class="hint">Shown next to every price. Toman, USD, EUR, kg, whatever fits.</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="setup-back">Back</button>
+        <button class="btn primary" id="setup-done">Save</button>
+      </div>
+    </div>
+  </div>
+</div>

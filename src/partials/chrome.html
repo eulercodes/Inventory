@@ -1,0 +1,67 @@
+<div class="toast-stack" id="toast-stack"></div>
+
+<div class="bulk-bar" id="bulk-bar" hidden>
+  <span id="bulk-count">0 items selected</span>
+  <button type="button" class="btn primary" id="bulk-owned-btn" title="Mark every selected item as owned">Mark selected as owned</button>
+  <button type="button" class="btn" id="bulk-ws-btn" hidden>Move to workspace…</button>
+    <select id="bulk-move-select" aria-label="Move selected items to section">
+    <option value="">Move to…</option>
+  </select>
+  <select id="bulk-status-select" aria-label="Set status for selected items">
+    <option value="">Set status…</option>
+    <option value="tobuy">To buy</option>
+    <option value="good">Owned · good</option>
+    <option value="repair">Needs repair</option>
+    <option value="replace">To replace</option>
+    <option value="off">Switched off</option>
+  </select>
+  <button type="button" class="btn warn" id="bulk-delete-btn">Delete</button>
+  <button type="button" class="btn" id="bulk-clear-btn">Clear</button>
+  <button type="button" class="btn" id="bulk-cancel-btn" title="Exit selection mode">Cancel</button>
+</div>
+
+<button type="button" class="fab fab-top" id="scroll-top-btn" title="Back to top" aria-label="Back to top">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg>
+</button>
+
+<div class="fab-add-wrap" id="fab-add-wrap">
+  <button type="button" class="fab fab-main" id="fab-add-btn" title="Quick menu" aria-label="Quick menu" aria-expanded="false">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+  </button>
+  <div class="fab-menu" id="fab-add-menu">
+    <button type="button" class="fab fab-mini" id="export-json-btn" title="Export JSON" aria-label="Export JSON">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v7.6M4.9 6.8L8 9.9l3.1-3.1M3 13.2h10"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="export-csv-btn" title="Export inventory as CSV" aria-label="Export inventory as CSV">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.4"/><path d="M2.2 6.4h11.6M2.2 9.7h11.6M6.6 3v10"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="images-out-btn" title="Move images out of the JSON into a folder" aria-label="Move images out of the JSON into a folder">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.6"/><circle cx="6" cy="6.4" r="1.1"/><path d="M2.6 12l3.6-3.4 2.4 2.2 2-1.8 2.8 3"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="import-json-btn" title="Import JSON" aria-label="Import JSON">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.8V2.4M4.9 5.4L8 2.3l3.1 3.1M3 13.2h10"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini fab-danger" id="reload-btn" title="Reload from file" aria-label="Reload from file">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.8"/><path d="M13.4 2.6v3.1h-3.1"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="rename-btn" title="Rename tracker" aria-label="Rename tracker">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.2V3h10v1.2M8 3v10M5.8 13h4.4"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="reset-checks-btn" title="Reset all acquired" aria-label="Reset all acquired">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8"/><path d="M2.6 2.6v3.1h3.1"/><path d="M6 8.2l1.5 1.5 2.6-3"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="help-btn" title="Tips &amp; help" aria-label="Tips &amp; help">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.9a4.3 4.3 0 0 0-2.5 7.8c.5.4.8 1 .8 1.6v.2h3.4v-.2c0-.6.3-1.2.8-1.6A4.3 4.3 0 0 0 8 1.9z"/><path d="M6.4 13h3.2M7 14.4h2"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="fab-add-item-btn" title="Add new item (shortcut: n)" aria-label="Add new item" aria-keyshortcuts="n">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="9.6" rx="1.6"/><path d="M8 6.2v4M6 8.2h4"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini" id="fab-add-section-btn" title="Add new section" aria-label="Add new section">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 4.6a1 1 0 0 1 1-1h3.5l1.3 1.6h5.6a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z"/><path d="M8 7.4v3.4M6.3 9.1h3.4"/></svg>
+    </button>
+    <button type="button" class="fab fab-mini reminders-btn-wrap" id="reminders-btn" title="Reminders" aria-label="Reminders">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6c0 3.6-1.5 4.6-1.5 4.6h10.2s-1.5-1-1.5-4.6A3.6 3.6 0 0 0 8 2.2z"/><path d="M6.6 12.6a1.5 1.5 0 0 0 2.8 0"/></svg>
+      <span class="badge-count" id="reminders-count" hidden>0</span>
+    </button>
+  </div>
+</div>

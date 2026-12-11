@@ -6,6 +6,6 @@
 <rect x="72" y="88" width="96" height="96" rx="24" fill="#fff"/>
 <path d="M96 122l24-14 24 14v28l-24 14-24-14z" fill="none" stroke="#1d4ea8" stroke-width="7" stroke-linejoin="round"/><path d="M96 122l24 14 24-14M120 136v28" fill="none" stroke="#1d4ea8" stroke-width="7" stroke-linejoin="round"/>
 <text x="196" y="150" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#fff" letter-spacing="1">Inventory</text>
-<text x="198" y="196" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" fill="#fff" opacity=".92">One HTML file. Your gear, your prices, your data.</text>
-<text x="198" y="246" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" fill="#fff" opacity=".75" letter-spacing="3">OFFLINE-FIRST  ·  NO ACCOUNT  ·  NO BUILD STEP</text>
+<text x="198" y="196" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" fill="#fff" opacity=".92">Workspaces for your gear, prices and shopping lists.</text>
+<text x="198" y="246" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" fill="#fff" opacity=".75" letter-spacing="3">OFFLINE-FIRST  ·  NO ACCOUNT  ·  NO SERVER</text>
 </svg>

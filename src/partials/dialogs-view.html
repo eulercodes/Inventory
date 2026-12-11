@@ -1,0 +1,204 @@
+<div class="modal-bg" id="filter-bg" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+  <div class="modal filter-modal">
+    <h3 id="filter-title">Filters &amp; sorting</h3>
+
+    <div class="fgroup" id="fg-items">
+      <div class="fgroup-head">
+        <span class="t">Items</span>
+        <label class="toggle small" for="f-items-on">
+          <input type="checkbox" id="f-items-on" aria-label="Apply filters and sorting to items">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="desc">Sorts and filters the items inside every section. Sections themselves stay where they are.</p>
+      <div class="fgroup-body">
+        <div class="two-col">
+          <div class="field">
+            <label for="f-items-sort">Sort items by</label>
+            <select id="f-items-sort">
+              <option value="manual">Manual order</option>
+              <option value="name">Name</option>
+              <option value="price">Unit price</option>
+              <option value="total">Line total</option>
+              <option value="qty">Quantity</option>
+              <option value="date">Date acquired</option>
+              <option value="status">Status</option>
+              <option value="extra">Extra costs</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-items-dir">Direction</label>
+            <select id="f-items-dir">
+              <option value="desc">High to low / Z to A</option>
+              <option value="asc">Low to high / A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-q">Search</label>
+          <input type="text" id="f-q" placeholder="Name, note or section" autocomplete="off">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-min">Min price</label>
+            <input type="number" id="f-min" min="0" placeholder="Any">
+          </div>
+          <div class="field">
+            <label for="f-max">Max price</label>
+            <input type="number" id="f-max" min="0" placeholder="Any">
+          </div>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <div class="check-grid" id="f-status"></div>
+          <span class="hint">Nothing ticked means every status is shown.</span>
+        </div>
+        <label class="check" style="margin-top:10px">
+          <input type="checkbox" id="f-disabled"> Include items that are switched off
+        </label>
+      </div>
+    </div>
+
+    <div class="fgroup" id="fg-sections">
+      <div class="fgroup-head">
+        <span class="t">Sections</span>
+        <label class="toggle small" for="f-sections-on">
+          <input type="checkbox" id="f-sections-on" aria-label="Apply filters and sorting to sections">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="desc">Also reorders the sections themselves, and hides the ones left with no matching items.</p>
+      <div class="fgroup-body">
+        <div class="two-col">
+          <div class="field">
+            <label for="f-sections-sort">Sort sections by</label>
+            <select id="f-sections-sort">
+              <option value="manual">Manual order</option>
+              <option value="name">Name</option>
+              <option value="count">Item count</option>
+              <option value="total">Total value</option>
+              <option value="attention">Needs attention</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-sections-dir">Direction</label>
+            <select id="f-sections-dir">
+              <option value="desc">High to low / Z to A</option>
+              <option value="asc">Low to high / A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="f-group"> Group each section by status (to buy, good, needs repair, replace, off)
+    </label>
+
+    <div class="modal-actions">
+      <button class="btn warn push-left" id="f-reset">Reset all</button>
+      <button class="btn" id="f-cancel">Cancel</button>
+      <button class="btn primary" id="f-apply">Apply</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="pins-bg" role="dialog" aria-modal="true" aria-labelledby="pins-title">
+  <div class="modal">
+    <h3 id="pins-title">Manually placed items</h3>
+    <p class="sub" id="pins-sub" style="font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5">
+      These were put in place by hand, so sorting leaves them alone. Tick the ones the new sorting is allowed to move.
+    </p>
+    <div class="pin-list" id="pins-list"></div>
+    <div class="modal-actions">
+      <button class="btn push-left" id="pins-all">Tick all</button>
+      <button class="btn" id="pins-none">Keep all in place</button>
+      <button class="btn primary" id="pins-ok">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="settings-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="modal stats-modal">
+    <h3 id="settings-title">Display settings</h3>
+    <div class="settings-block">
+      <h4 class="settings-heading">Overview cards</h4>
+      <p class="sub-note">Choose which numbers appear at the top of the page. Changes apply right away.</p>
+      <div id="stats-groups"></div>
+      <div class="field" style="margin-top:14px">
+        <label for="stats-basis">Volume is measured from</label>
+        <select id="stats-basis">
+          <option value="packed">Packed size (unpacked as fallback)</option>
+          <option value="unpacked">Unpacked size (packed as fallback)</option>
+        </select>
+        <span class="hint">Weight and volume are read from each item's details and multiplied by its quantity. Weight needs a unit (kg, g, lb, oz). Volume is read from length x width x height (no unit means cm), diameter x length, or a value such as 20 L. Items that can't be read are left out and listed below.</span>
+      </div>
+      <div id="stats-coverage"></div>
+      <div class="settings-actions">
+        <button class="btn" id="stats-reset">Reset to default</button>
+      </div>
+    </div>
+    <div class="settings-block">
+      <h4 class="settings-heading">Expand all</h4>
+      <p class="sub-note">Choose which sub sections "Expand all" opens. Everything else stays collapsed.</p>
+      <div class="check-grid" id="collapse-cfg-options"></div>
+      <div class="settings-actions">
+        <button class="btn" id="collapse-cfg-all">Select all</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="settings-close">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="hotkeys-bg" role="dialog" aria-modal="true" aria-labelledby="hotkeys-title">
+  <div class="modal hotkey-modal">
+    <h3 id="hotkeys-title">Hotkeys</h3>
+    <div class="settings-block">
+      <h4 class="settings-heading">Your shortcuts</h4>
+      <p class="sub-note">Click a key box, press the keys you want, then choose what it does. Single keys work on their own; add Ctrl, Alt or Shift for more combinations. Shortcuts pause while you type in a field and while a panel is open.</p>
+      <div class="hk-list" id="hk-list"></div>
+      <div class="hk-msg" id="hk-msg" role="status" aria-live="polite"></div>
+      <div class="settings-actions">
+        <button type="button" class="btn" id="hk-add">+ Add hotkey</button>
+        <button type="button" class="btn" id="hk-reset">Reset to default</button>
+      </div>
+    </div>
+    <div class="settings-block">
+      <h4 class="settings-heading">Moving around in forms</h4>
+      <p class="sub-note"><kbd class="kbd-key">Tab</kbd> moves to the next field, checkbox or button in page order and <kbd class="kbd-key">Shift</kbd> + <kbd class="kbd-key">Tab</kbd> goes back. <kbd class="kbd-key">Space</kbd> ticks a checkbox, presses the focused button or toggle, and opens a list. Inside a text field Space types a space as usual.</p>
+    </div>
+    <div class="settings-block" id="hk-history-block">
+      <h4 class="settings-heading">Action history</h4>
+      <p class="sub-note">Every change made in this tab is listed here, newest first. Use a row to go back to the moment before it, or forward again. The history lives only while this page is open; closing or reloading the tab clears it.</p>
+      <ul class="hist-list" id="hist-list"></ul>
+      <div class="settings-actions">
+        <button type="button" class="btn" id="hist-undo">Undo last</button>
+        <button type="button" class="btn" id="hist-redo">Redo</button>
+        <button type="button" class="btn" id="hist-clear">Clear history</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn primary" id="hk-close">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="buylist-bg" role="dialog" aria-modal="true" aria-labelledby="buylist-title">
+  <div class="modal buylist-modal">
+    <h3 id="buylist-title">Shopping list</h3>
+    <p class="sub-note">Everything that is switched on and not acquired yet. Choose what each line should show.</p>
+    <div class="bl-layout">
+      <div class="bl-options" id="bl-options"></div>
+      <div class="bl-preview"><iframe id="bl-frame" title="Shopping list preview"></iframe></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn push-left" id="bl-copy">Copy as text</button>
+      <button class="btn" id="bl-csv">Download CSV</button>
+      <button class="btn" id="bl-download">Download page</button>
+      <button class="btn" id="bl-close">Close</button>
+      <button class="btn primary" id="bl-print">Print</button>
+    </div>
+  </div>
+</div>

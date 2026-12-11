@@ -1,0 +1,65 @@
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px;max-width:36em;margin:auto">Inventory needs JavaScript. Enable it for this page and reload.</p></noscript>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Workspaces">
+    <div class="brand">
+      <span class="logo-mark" id="logo-mark" aria-hidden="true">I</span>
+      <span class="brand-name" id="app-title">Inventory</span>
+      <button type="button" class="icon-btn title-edit" id="title-edit-btn" title="Rename or change the icon" aria-label="Rename or change the icon" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 2.3a1.6 1.6 0 0 1 2.3 2.3L5.4 12.7l-3.1.8.8-3.1z"/></svg></button>
+    </div>
+    <nav class="ws-nav" aria-label="Workspaces">
+      <button type="button" class="ws-link ws-overview" id="ws-overview-btn">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>
+        <span class="ws-name">Overview</span>
+      </button>
+      <div class="ws-heading">
+        <span>Workspaces</span>
+        <button type="button" class="icon-btn" id="ws-add-btn" title="New workspace" aria-label="New workspace"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+      </div>
+      <ul class="ws-list" id="ws-list"></ul>
+    </nav>
+    <div class="sidebar-foot">
+      <button type="button" class="mode-switch" id="mode-toggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode">
+        <span class="knob">
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.7"/><path d="M8 1.7v1.5M8 12.8v1.5M1.7 8h1.5M12.8 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 9.7A5.4 5.4 0 0 1 6.3 3a5.4 5.4 0 1 0 6.7 6.7z"/></svg>
+        </span>
+        <span class="mode-label">Dark mode</span>
+      </button>
+      <span class="save-stamp" id="save-stamp" role="status" aria-live="polite" hidden></span>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <div class="main-col">
+    <header class="top">
+      <div class="top-row">
+        <button type="button" class="icon-btn sidebar-toggle" id="sidebar-toggle" aria-label="Open workspaces" title="Workspaces"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
+        <div class="page-title">
+          <h1 id="ws-title"></h1>
+          <p class="page-sub" id="ws-sub"></p>
+        </div>
+        <div class="top-actions">
+          <button class="btn" id="link-json-btn">Link LIBRARY.json</button>
+          <button class="btn attn" id="save-btn" hidden title="Download an updated LIBRARY.json">Save changes</button>
+        </div>
+      </div>
+      <div class="totals" id="totals">
+        <div id="stat-cards"></div>
+      </div>
+    </header>
+    <main>
+      <div class="toolbar">
+        <button class="btn" id="filters-btn" title="Filters, sorting and search (shortcut: /)" aria-keyshortcuts="/">Filters &amp; sorting</button>
+        <button class="btn" id="bulk-toggle-btn" title="Select several items to move, change status, or delete together">Select items</button>
+        <button class="btn" id="collapse-all-btn" title="Collapse or expand every sub section">Collapse all</button>
+        <button class="btn" id="buylist-btn" title="Print or export what is left to buy">Shopping list</button>
+        <button class="btn" id="hotkeys-btn" title="Create keyboard shortcuts and review your action history">Hotkeys</button>
+        <button type="button" class="icon-btn stat-config" id="collapse-cfg-btn" title="Display settings" aria-label="Display settings">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7"/><circle cx="10.5" cy="4.5" r="1.6"/><circle cx="5.5" cy="11.5" r="1.6"/></svg>
+        </button>
+        <input type="file" id="import-json-file" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="filter-bar" id="filter-bar" hidden></div>
+      <div id="content"></div>
+    </main>
+  </div>
+</div>

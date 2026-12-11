@@ -5,6 +5,7 @@ This guide covers every part of Inventory. For a short introduction, see the [RE
 ## Contents
 
 - [Concepts](#concepts)
+- [Workspaces](#workspaces)
 - [Getting started](#getting-started)
 - [Working with items](#working-with-items)
 - [Sections and status groups](#sections-and-status-groups)
@@ -24,19 +25,34 @@ This guide covers every part of Inventory. For a short introduction, see the [RE
 
 | Term | Meaning |
 | :-- | :-- |
+| Workspace | A separate list with its own sections, items and view settings |
 | Item | One thing you own or want to buy |
 | Section | A group you define, such as Camping or Kitchen |
 | Status | Where an item stands: To buy, Owned (good), Needs repair, To replace, or Switched off |
 | Provider | A shop that sells an item, with its own link, price and stock status |
 | Library file | The JSON file that holds all your data, `LIBRARY.json` by default |
 
+## Workspaces
+
+The sidebar on the left lists your workspaces. On a phone it opens from the menu button.
+
+| Action | How |
+| :-- | :-- |
+| Switch | Click a workspace. The address changes to `#/workspace-id`, so the browser back button returns to the previous one |
+| Create | Click **+** next to Workspaces, or **New workspace** on the Overview |
+| Rename, change icon, duplicate, delete | Hover a workspace and click the pencil |
+| Overview | Click **Overview** for owned value, value to buy, totals and items needing attention across all workspaces |
+| Move items | **Select items**, tick items, **Move to workspace…**. Or open a card's three dots menu and choose **Move to workspace…**. A toast offers Undo |
+
+A workspace name must be unique. You cannot delete the last workspace. Sections, filters, sorting and display settings belong to one workspace. Currency, theme, icon and payment methods are shared by all of them.
+
 ## Getting started
 
 On first launch the app asks where your data lives.
 
 - **Reconnect to the last file** appears when the browser still remembers a file you linked before.
-- **Load an existing JSON file** opens a file you already have. Older files are upgraded automatically and nothing is discarded.
-- **Create a new one** asks for a name, an icon, a theme and a currency label, then starts with an empty list.
+- **Load an existing JSON file** opens a file you already have. Older files are upgraded automatically, nothing is discarded, and a dialog lists what changed and offers a backup download.
+- **Create a new one** asks for a name, an icon, a theme and a currency label, then starts with one empty workspace named Main.
 
 When the page is served together with a `LIBRARY.json`, that file loads automatically.
 
@@ -145,4 +161,4 @@ Edits are saved about half a second after you stop typing. What happens depends 
 
 ## Appearance
 
-The switch at the top right toggles light and dark. The theme (Azure, Emerald, Crimson, Violet or Mono), the icon, the name and the currency label are set in the title editor (the pencil next to the name) and are stored in the library file.
+**Dark mode** at the bottom of the sidebar toggles light and dark. The theme (Azure, Emerald, Crimson, Violet or Mono), the icon, the name and the currency label are set in the title editor (the pencil next to the name) and are stored in the library file.

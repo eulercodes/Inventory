@@ -1,0 +1,56 @@
+<div class="modal-bg" id="confirm-bg" role="dialog" aria-modal="true">
+  <div class="modal confirm-modal">
+    <p id="confirm-message"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirm-cancel">Cancel</button>
+      <button class="btn primary" id="confirm-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="provider-choice-bg" role="dialog" aria-modal="true" aria-labelledby="provider-choice-title">
+  <div class="modal">
+    <h3 id="provider-choice-title">Payment methods</h3>
+    <div class="provider-choice-list" id="provider-choice-list"></div>
+    <div class="modal-actions">
+      <button class="btn" id="provider-choice-cancel">Cancel</button>
+      <button class="btn primary" id="provider-choice-ok">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reminders-bg" role="dialog" aria-modal="true" aria-labelledby="reminders-title">
+  <div class="modal reminders-modal">
+    <h3 id="reminders-title">Reminders</h3>
+    <p class="hint" id="reminders-sub"></p>
+    <div id="reminders-list" class="reminders-list"></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="reminders-close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="help-bg" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="modal help-modal">
+    <h3 id="help-title">Tips &amp; tricks</h3>
+    <div class="help-body">
+      <div class="help-item"><strong>Drag to reorder</strong><p>Use the grip handle on a card or section to drag it; onto another card to reorder, or onto a status like "Needs repair" to change it. To change status without dragging, use the status chip or Select items.</p></div>
+      <div class="help-item"><strong>To buy / Owned</strong><p>The To buy or Owned chip at the bottom of a card flips the item between the two. Use Count in totals in the card menu (the three dots) for items you keep on the list without planning to buy them.</p></div>
+      <div class="help-item"><strong>Click the status dot</strong><p>Click the status chip on an owned item (good / needs repair / replace) to cycle it, without opening Edit.</p></div>
+      <div class="help-item"><strong>Workspaces</strong><p>Use the sidebar to keep separate lists, for example Camping and Workshop. Overview shows totals for all of them. To move items, use Select items and then Move to workspace, or the card menu.</p></div>
+      <div class="help-item"><strong>Cards</strong><p>Click a card to show its details. The three dots menu has Edit, Specifications, Open shop, Count in totals and Delete. Hold Ctrl, Cmd or Shift while clicking to select a card.</p></div>
+      <div class="help-item"><strong>Star an item to prioritize it</strong><p>On any "To buy" item, tap the star to mark it as needed now; it jumps to the top of the section regardless of sort order.</p></div>
+      <div class="help-item"><strong>Keyboard shortcuts</strong><p>Open Hotkeys, next to Filters &amp; sorting, to make your own shortcuts and pick what each one does. By default <kbd class="kbd-key">/</kbd> jumps to search, <kbd class="kbd-key">n</kbd> adds an item, <kbd class="kbd-key">z</kbd> undoes the last action and <kbd class="kbd-key">Shift</kbd> + <kbd class="kbd-key">z</kbd> redoes it. The same panel lists your action history for this session. Tab to a card and press Space or Enter to select it; clicking an empty part of a card selects it too.</p></div>
+      <div class="help-item"><strong>Select items</strong><p>Turn on "Select items" to check off several cards at once, then move them to another section, change their status, or delete them together from the bar at the bottom.</p></div>
+      <div class="help-item"><strong>Undo</strong><p>After deleting items, or changing a status chip, the On/Off switch, a payment chip or a bulk status, a toast appears with an Undo button for a few seconds.</p></div>
+      <div class="help-item"><strong>Saving</strong><p>Changes are saved about half a second after you stop editing. The note next to the link button shows when the last save happened. If the linked file is changed outside this page, you are asked whether to keep your version or load the file.</p></div>
+      <div class="help-item"><strong>Photos in a folder</strong><p>The picture button in the quick menu moves embedded photos out of the JSON into an images folder next to this page, which keeps the file small. Choose the folder that contains this page.</p></div>
+      <div class="help-item"><strong>Add photos</strong><p>In the item form, click the "+" tile to upload one or more pictures from your device, or paste an image link; photos are resized and stored right in your file. Click any photo to make it the main image shown on the card.</p></div>
+      <div class="help-item"><strong>Reminders</strong><p>The bell in the quick menu (the + button at the bottom left) flags items that have sat in "To buy" or "Needs repair" for 30+ days, so nothing gets forgotten.</p></div>
+      <div class="help-item"><strong>Shopping list and CSV</strong><p>"Shopping list" builds a printable, shareable list of everything still in To buy, and can also download it as a CSV. The table button in the quick menu exports the whole inventory as a CSV.</p></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="help-close-btn">Got it</button>
+    </div>
+  </div>
+</div>

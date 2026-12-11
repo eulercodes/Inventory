@@ -1,6 +1,6 @@
 # Baseline record
 
-This record describes the app before the card redesign (release 1.0.2). The redesign shipped in 1.1.0; see the changelog.
+This record describes the app before the card redesign (release 1.0.2). The card redesign shipped in 1.1.0 and the full interface redesign with workspaces in 2.0.0; see the changelog.
 
 Reference point for the workspaces and UX redesign. Compare every later change against this.
 

@@ -4,6 +4,32 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-11
+
+A new interface, workspaces, automatic upgrades of older libraries, and a multi-file source layout. Libraries from earlier versions open unchanged and are upgraded in memory.
+
+### Added
+
+- Workspaces: separate lists with their own sections, items and view settings. Sidebar navigation, an Overview with totals for all workspaces, create, rename, duplicate and delete, moving items between workspaces from select mode or the card menu with Undo, and address routing (`#/id`) so the back button works
+- Library format 9. Files from older versions are detected, upgraded through a migration chain, explained in a dialog, and backed up in browser storage with a download option. Files from newer versions are refused with a clear message
+- Design system document, new tokens file with five themes in light and dark mode, and a slide-in sidebar on phones
+- `npm run build:html`, which composes `index.html` from `src/`, and a check that fails when `index.html` is stale
+- 12 new regression tests for workspaces, migration, newer files and the sidebar (40 in total)
+
+### Changed
+
+- The interface is redesigned: a flat, bordered, neutral look replaces the soft shadow style. Text is neutral, the accent is used for actions and location, and status colors carry meaning
+- Sidebar on the left holds the title, workspaces and dark mode switch. The header shows the workspace name and a single strip of totals. The floating add button opens a labelled menu
+- The app is split into `src/` partials, `css/` stylesheets and 23 ordered `js/` scripts. It still runs from `file://` and needs no tooling to use
+- The production build bundles and minifies scripts and styles into `app.js` and `app.css`
+- The sample library has two workspaces, Camping and Workshop
+- Text contrast was measured across all themes and modes with no failures
+
+### Compatibility
+
+- Browser storage keys are unchanged
+- Exported files are format 9. Older versions of the app cannot open them
+
 ## [1.2.0] - 2026-12-10
 
 Fixed card sizes and an accessibility pass on the styling, guided by the UI/UX Pro Max rule set. No library or storage changes.
@@ -97,7 +123,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/eulercodes/Inventory/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/eulercodes/Inventory/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/eulercodes/Inventory/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/eulercodes/Inventory/compare/v1.0.1...v1.0.2

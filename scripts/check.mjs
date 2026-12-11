@@ -1,7 +1,8 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { Script } from "node:vm";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { composeIndex } from "./build-html.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -9,52 +10,71 @@ const problems = [];
 const fail = (msg) => problems.push(msg);
 
 const html = read("index.html");
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-if (scripts.length !== 1) fail(`index.html: expected 1 inline script, found ${scripts.length}`);
-scripts.forEach((code, i) => {
-  try {
-    new Script(code, { filename: `index.html#script${i}` });
-  } catch (e) {
-    fail(`index.html: script does not parse: ${e.message}`);
-  }
-});
-
+if (html !== composeIndex()) fail("index.html is out of date: run npm run build:html");
 if (/<!--/.test(html)) fail("index.html: contains an HTML comment");
-const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
-if (styles.some((c) => /\/\*/.test(c))) fail("index.html: contains a CSS comment");
-if (scripts.some((c) => /^\s*\/\/|^\s*\/\*/m.test(c))) fail("index.html: contains a script comment");
-if (/[ \t]+$/m.test(html)) fail("index.html: trailing whitespace");
-if (!html.endsWith("\n")) fail("index.html: missing final newline");
+if (/<style[\s>]/.test(html)) fail("index.html: contains an inline style block");
+if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) fail("index.html: contains an inline script");
 if (!html.includes("__SITE_URL__")) fail("index.html: __SITE_URL__ placeholder missing");
 
-const fileVersion = Number((html.match(/const FILE_VERSION = (\d+);/) || [])[1]);
-if (!fileVersion) fail("index.html: FILE_VERSION not found");
+const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"]+)"/g)].map((m) => m[1]);
+refs.forEach((ref) => { if (!existsSync(join(root, ref))) fail(`index.html: missing file ${ref}`); });
+const jsFiles = readdirSync(join(root, "js")).filter((f) => f.endsWith(".js")).sort();
+const cssFiles = readdirSync(join(root, "css")).filter((f) => f.endsWith(".css")).sort();
+jsFiles.forEach((f) => { if (!refs.includes(`js/${f}`)) fail(`js/${f} is not loaded by index.html`); });
+cssFiles.forEach((f) => { if (!refs.includes(`css/${f}`)) fail(`css/${f} is not linked by index.html`); });
+const order = refs.filter((r) => r.startsWith("js/"));
+if (order.join() !== order.slice().sort().join()) fail("scripts are not listed in filename order");
 
-function checkLibrary(path) {
+let combined = "";
+jsFiles.forEach((f) => {
+  const code = read(`js/${f}`);
+  combined += code + "\n";
+  try { new Script(code, { filename: `js/${f}` }); } catch (e) { fail(`js/${f}: ${e.message}`); }
+  if (/^\s*\/\/|^\s*\/\*/m.test(code)) fail(`js/${f}: contains a comment`);
+  if (/[ \t]+$/m.test(code)) fail(`js/${f}: trailing whitespace`);
+});
+try { new Script(combined, { filename: "all scripts" }); } catch (e) { fail(`scripts do not parse together: ${e.message}`); }
+cssFiles.forEach((f) => {
+  const code = read(`css/${f}`);
+  if (/\/\*/.test(code)) fail(`css/${f}: contains a comment`);
+  if (/[ \t]+$/m.test(code)) fail(`css/${f}: trailing whitespace`);
+  if ((code.match(/\{/g) || []).length !== (code.match(/\}/g) || []).length) fail(`css/${f}: unbalanced braces`);
+});
+
+const fileVersion = Number((combined.match(/const FILE_VERSION = (\d+);/) || [])[1]);
+if (!fileVersion) fail("FILE_VERSION not found");
+
+function checkLibrary(path, expectVersion) {
   let lib;
   try {
     lib = JSON.parse(read(path));
   } catch (e) {
     return fail(`${path}: invalid JSON: ${e.message}`);
   }
-  if (lib.version !== fileVersion) fail(`${path}: version ${lib.version} does not match FILE_VERSION ${fileVersion}`);
-  if (!Array.isArray(lib.categories) || !Array.isArray(lib.items)) return fail(`${path}: categories and items must be arrays`);
-  const ids = new Set();
+  if (expectVersion && lib.version !== fileVersion) fail(`${path}: version ${lib.version} does not match FILE_VERSION ${fileVersion}`);
+  if (!Array.isArray(lib.workspaces) || !lib.workspaces.length) return fail(`${path}: workspaces must be a non-empty array`);
   const methods = new Set((lib.paymentMethods || []).map((m) => m.id));
-  for (const it of lib.items) {
-    if (!it.id || ids.has(it.id)) fail(`${path}: missing or duplicate item id "${it.id}"`);
-    ids.add(it.id);
-    if (!lib.categories.includes(it.category)) fail(`${path}: item ${it.id} uses unknown section "${it.category}"`);
-    for (const img of it.images || []) {
-      if (!/^(https?:|data:)/.test(img) && !existsSync(join(root, img))) fail(`${path}: missing image ${img}`);
-    }
-    for (const m of (it.purchase && it.purchase.bnpl) || []) {
-      if (!methods.has(m)) fail(`${path}: item ${it.id} references unknown payment method ${m}`);
+  const wsIds = new Set();
+  for (const ws of lib.workspaces) {
+    if (!ws.id || wsIds.has(ws.id)) fail(`${path}: missing or duplicate workspace id "${ws.id}"`);
+    wsIds.add(ws.id);
+    const ids = new Set();
+    for (const it of ws.items || []) {
+      if (!it.id || ids.has(it.id)) fail(`${path}: missing or duplicate item id "${it.id}" in ${ws.name}`);
+      ids.add(it.id);
+      if (!(ws.categories || []).includes(it.category)) fail(`${path}: item ${it.id} uses unknown section "${it.category}"`);
+      for (const img of it.images || []) {
+        if (!/^(https?:|data:)/.test(img) && !existsSync(join(root, img))) fail(`${path}: missing image ${img}`);
+      }
+      for (const m of (it.purchase && it.purchase.bnpl) || []) {
+        if (!methods.has(m)) fail(`${path}: item ${it.id} references unknown payment method ${m}`);
+      }
     }
   }
+  if (lib.activeWorkspace && !wsIds.has(lib.activeWorkspace)) fail(`${path}: activeWorkspace does not exist`);
 }
-checkLibrary("LIBRARY.json");
-checkLibrary("examples/LIBRARY.sample.json");
+checkLibrary("LIBRARY.json", true);
+checkLibrary("examples/LIBRARY.sample.json", true);
 
 const pkg = JSON.parse(read("package.json"));
 const released = (read("CHANGELOG.md").match(/^## \[(\d+\.\d+\.\d+)\]/m) || [])[1];

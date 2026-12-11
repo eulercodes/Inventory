@@ -1,0 +1,108 @@
+<div class="modal-bg" id="section-bg" role="dialog" aria-modal="true" aria-labelledby="section-title">
+  <div class="modal">
+    <h3 id="section-title">Add New Section</h3>
+    <div class="field">
+      <label for="s-name">Section name</label>
+      <input type="text" id="s-name" maxlength="60" placeholder="e.g. First Aid" autocomplete="off">
+      <span class="hint" id="s-hint">Sections group your items. Items can be added to it afterwards.</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn warn push-left" id="s-delete" style="display:none">Delete section</button>
+      <button class="btn" id="s-cancel">Cancel</button>
+      <button class="btn primary" id="s-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <h3 id="modal-title">Add New Item</h3>
+    <div class="field">
+      <label for="m-name">Name</label>
+      <input type="text" id="m-name" placeholder="e.g. Folding Saw">
+    </div>
+    <div class="field">
+      <label for="m-name-fa">Second name / note (optional)</label>
+      <input type="text" id="m-name-fa" autocomplete="off" name="second-name" placeholder="Local name, model number, …">
+    </div>
+    <div class="field">
+      <label>Images (optional)</label>
+      <span class="hint">Click "+" to upload photos, or paste a link below. Click a photo to make it the main image.</span>
+      <div class="img-gallery" id="m-img-gallery"></div>
+      <input type="file" id="m-img-file" accept="image/*" multiple style="display:none">
+      <span class="hint" id="m-img-upload-hint" hidden>Preparing images…</span>
+      <div class="img-link-row">
+        <input type="text" id="m-img-link" placeholder="Paste an image link (https://...)">
+        <button type="button" class="btn" id="m-img-link-add">Add link</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Providers (optional)</label>
+      <span class="hint">Add one or more shops that sell this item, each with its own link, price and stock status. The active provider feeds the card's price and stock; switch it from the card any time.</span>
+      <div class="provider-list" id="m-provider-list"></div>
+      <button type="button" class="btn" id="m-provider-add">+ Add provider</button>
+    </div>
+    <div class="field" id="m-price-field">
+      <label for="m-price">Price (<span class="cur-label">Toman</span>)</label>
+      <input type="number" id="m-price" placeholder="0" min="0">
+      <span class="hint">Only used when no providers are added above.</span>
+    </div>
+    <div class="field">
+      <label for="m-count">Quantity</label>
+      <input type="number" id="m-count" placeholder="1" min="1" step="1" value="1">
+    </div>
+    <div class="field">
+      <label for="m-cat">Section</label>
+      <select id="m-cat"></select>
+    </div>
+    <div class="field">
+      <label for="m-acq">Acquired on (optional)</label>
+      <input type="date" id="m-acq">
+      <span class="hint">Filled in automatically the moment you mark an item as acquired.</span>
+    </div>
+    <div class="field">
+      <label for="m-cond">Condition</label>
+      <select id="m-cond">
+        <option value="">Not set</option>
+        <option value="good">Good</option>
+        <option value="repair">Repair</option>
+        <option value="replace">Replace</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Purchasing method</label>
+      <span class="hint">How this item can be paid for. New BNPL apps you add here become available for every item.</span>
+      <div class="purchase-method-list" id="m-purchase-list"></div>
+      <button type="button" class="btn" id="m-pm-add-toggle">+ Add new BNPL method</button>
+      <div class="purchase-add-row" id="m-pm-add-row" hidden>
+        <input type="text" id="m-pm-name" placeholder="Method name (e.g. SnapPay)" maxlength="40">
+        <input type="text" id="m-pm-logo" placeholder="Logo image URL (optional)">
+        <button type="button" class="btn primary" id="m-pm-add-btn">Add</button>
+      </div>
+    </div>
+    <div class="spec-section">
+      <div class="spec-section-title">Details (optional)</div>
+      <div class="spec-list" id="m-spec-list"></div>
+      <div class="spec-add-row">
+        <input type="text" id="m-spec-label" placeholder="Field name" maxlength="40">
+        <input type="text" id="m-spec-value" placeholder="Value" maxlength="80">
+        <button type="button" class="extra-add-btn" id="m-spec-add-btn" disabled>+</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="m-cancel">Cancel</button>
+      <button class="btn primary" id="m-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="specs-view-bg" role="dialog" aria-modal="true" aria-labelledby="specs-view-title">
+  <div class="modal specs-view-modal">
+    <h3 id="specs-view-title">Details</h3>
+    <div id="specs-view-body"></div>
+    <div class="modal-actions">
+      <button class="btn push-left" id="specs-view-edit">Edit details</button>
+      <button class="btn primary" id="specs-view-close">Close</button>
+    </div>
+  </div>
+</div>
