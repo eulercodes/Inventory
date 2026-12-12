@@ -15,12 +15,12 @@
 </div>
 
 <p align="center">
-  <img src="assets/screenshots/hero-light.png" alt="Inventory with a workspace sidebar, totals strip and item cards" width="100%">
+  <img src="assets/screenshots/hero-light.webp" alt="Inventory with a workspace sidebar, totals strip and item cards" width="100%">
 </p>
 
 Inventory is an offline-first tracker for the things you own and the things you still want to buy. Your data lives in one JSON file that you control. There is no server, no account and no runtime dependency.
 
-Split your stuff into **workspaces** such as Camping, Workshop or Wishlist. Track each item with photos, several shops, prices, quantities, extra costs, discounts, payment plans and condition. See totals at a glance, get reminders when something has sat unresolved for too long, and print a clean shopping list.
+The interface uses a liquid glass look. Split your stuff into **workspaces** such as Camping, Workshop or Wishlist. Track each item with photos, several shops, prices, quantities, extra costs, discounts, payment plans and condition. See totals at a glance, get reminders when something has sat unresolved for too long, and print a clean shopping list.
 
 ## Contents
 
@@ -61,7 +61,9 @@ Split your stuff into **workspaces** such as Camping, Workshop or Wishlist. Trac
 
 **Looks and accessibility**
 
-- A flat, high-contrast interface with five themes in light and dark mode
+- Every piece of text keeps at least 4.5:1 contrast on the glass, checked from rendered pixels in every theme and mode, with solid panels when the system asks for reduced transparency
+
+- A liquid glass interface: translucent, blurred panels over a soft backdrop that follows the theme, in five themes with light and dark mode
 - Responsive layout with a slide-in sidebar on phones and 44 px touch targets
 - Keyboard-accessible menus and dialogs, visible focus, reduced-motion support
 - Works fully offline once loaded
@@ -70,24 +72,24 @@ Split your stuff into **workspaces** such as Camping, Workshop or Wishlist. Trac
 
 | Overview of all workspaces | Dark mode |
 | :---: | :---: |
-| <img src="assets/screenshots/overview.png" alt="Overview of all workspaces"> | <img src="assets/screenshots/hero-dark.png" alt="Dark mode"> |
+| <img src="assets/screenshots/overview.webp" alt="Overview of all workspaces"> | <img src="assets/screenshots/hero-dark.webp" alt="Dark mode"> |
 
 | Card details and actions menu | Shopping list |
 | :---: | :---: |
-| <img src="assets/screenshots/card-menu.png" alt="Product card with details and the actions menu open"> | <img src="assets/screenshots/shopping-list.png" alt="Shopping list dialog"> |
+| <img src="assets/screenshots/card-menu.webp" alt="Product card with details and the actions menu open"> | <img src="assets/screenshots/shopping-list.webp" alt="Shopping list dialog"> |
 
 | Item editor | Automatic upgrade notice |
 | :---: | :---: |
-| <img src="assets/screenshots/item-editor.png" alt="Item editor dialog"> | <img src="assets/screenshots/migration.png" alt="Notice shown after an older library was upgraded"> |
+| <img src="assets/screenshots/item-editor.webp" alt="Item editor dialog"> | <img src="assets/screenshots/migration.webp" alt="Notice shown after an older library was upgraded"> |
 
 <p align="center">
-  <img src="assets/screenshots/themes.png" alt="The five built-in themes" width="100%">
+  <img src="assets/screenshots/themes.webp" alt="The five built-in themes" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/mobile.png" alt="Inventory on a phone" width="240">
+  <img src="assets/screenshots/mobile.webp" alt="Inventory on a phone" width="240">
   &nbsp;&nbsp;
-  <img src="assets/screenshots/mobile-nav.png" alt="Workspace drawer on a phone" width="240">
+  <img src="assets/screenshots/mobile-nav.webp" alt="Workspace drawer on a phone" width="240">
 </p>
 
 ## Quick start
@@ -167,7 +169,7 @@ Nothing is uploaded anywhere. The page only requests its own `LIBRARY.json` from
 Inventory/
 ├── index.html              Page generated from src/ (do not edit by hand)
 ├── src/                    index.template.html and partials/ (markup source)
-├── css/                    tokens, base, layout, card and dialogs stylesheets
+├── css/                    tokens, base, layout, card, dialogs, overview and glass stylesheets
 ├── js/                     Numbered classic scripts, loaded in filename order
 ├── LIBRARY.json            Sample data with two workspaces, loaded on startup
 ├── images/                 Illustrations used by the sample data

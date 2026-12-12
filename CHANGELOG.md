@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-12
+
+Liquid glass interface and a redesigned Overview. No change to the library format.
+
+### Added
+
+- Liquid glass material: translucent, blurred and saturated panels with a specular edge, floating over a soft colored backdrop that follows the theme. It covers the sidebar, header, cards, menus, dialogs, toasts and floating controls, and lives in one file, `css/glass.css`
+- Solid fallbacks when `backdrop-filter` is unsupported or when the system asks for reduced transparency
+- Overview redesign: a hero panel with the total value and an owned versus to buy bar, workspace cards with photo thumbnails, a donut for the owned share, three money lines and status chips, and a sticky Needs attention list that opens the item in its workspace. New workspace is a slim row instead of a tall tile
+- `css/overview.css` for the overview layout
+- Four new tests for overview structure, the attention list, the new workspace row and the glass layer (44 in total)
+
+### Changed
+
+- Sidebar and header float as rounded glass panels. Buttons are capsules with a gloss, the primary button is glossy, and cards and menus have larger radii
+- Secondary text, counts and some chips use stronger colors so every piece of text keeps at least 4.5:1 contrast on the glass in all five themes and both modes. This was measured from rendered pixels, not only from colors
+- Theme accents also drive the backdrop colors
+
 ## [2.0.0] - 2026-12-11
 
 A new interface, workspaces, automatic upgrades of older libraries, and a multi-file source layout. Libraries from earlier versions open unchanged and are upgraded in memory.
@@ -123,7 +141,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/eulercodes/Inventory/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/eulercodes/Inventory/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/eulercodes/Inventory/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/eulercodes/Inventory/compare/v1.0.2...v1.1.0

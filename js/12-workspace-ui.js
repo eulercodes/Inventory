@@ -43,41 +43,150 @@ function renderSidebar() {
   }
 }
 
+function workspaceBreakdown(items) {
+  const b = { buy: 0, owned: 0, repair: 0, replace: 0, off: 0 };
+  items.forEach(i => {
+    if (!i.enabled) b.off++;
+    else if (!i.checked) b.buy++;
+    else if (i.condition === "repair") b.repair++;
+    else if (i.condition === "replace") b.replace++;
+    else b.owned++;
+  });
+  return b;
+}
+
+function overviewAttention() {
+  const rows = [];
+  workspaces.forEach(ws => {
+    const items = workspaceItems(ws);
+    items.forEach(i => {
+      if (!i.enabled) return;
+      if (i.checked && i.condition === "replace") rows.push({ ws: ws, item: i, kind: "To replace", days: daysSince(i.conditionAt || i.acquiredAt), rank: 0 });
+      else if (i.checked && i.condition === "repair") rows.push({ ws: ws, item: i, kind: "Needs repair", days: daysSince(i.conditionAt || i.acquiredAt), rank: 1 });
+      else if (!i.checked) {
+        const d = daysSince(i.addedAt);
+        if (d >= REMINDER_DAYS) rows.push({ ws: ws, item: i, kind: "In To buy", days: d, rank: 2 });
+      }
+    });
+  });
+  rows.sort((a, b) => a.rank - b.rank || b.days - a.days);
+  return rows;
+}
+
+function ovThumb(item, size) {
+  const src = item.images && item.images[0];
+  return src
+    ? '<img class="ov-thumb" src="' + escapeAttr(src) + '" alt="" loading="lazy" width="' + size + '" height="' + size + '">'
+    : '<span class="ov-thumb ov-thumb-empty" aria-hidden="true"></span>';
+}
+
 function renderOverview(container) {
   stashActiveWorkspace();
-  const rows = workspaces.map(ws => ({ ws: ws, o: computeOverview(workspaceItems(ws)) }));
+  const rows = workspaces.map(ws => {
+    const items = workspaceItems(ws);
+    return { ws: ws, items: items, o: computeOverview(items), b: workspaceBreakdown(items) };
+  });
   const sum = (key) => rows.reduce((t, r) => t + r.o[key], 0);
-  const fmt = (n) => formatPrice(n) + " " + currency();
+  const money = (n) => formatPrice(n) + " " + currency();
+  const paid = sum("paid");
+  const topay = sum("topay");
+  const grand = paid + topay;
+  const ownedPct = grand > 0 ? Math.round(paid / grand * 100) : 0;
+  const attention = overviewAttention();
+  const itemTotal = rows.reduce((t, r) => t + r.items.length, 0);
+
+  const hero =
+    '<section class="ov-hero" aria-label="Totals for all workspaces">' +
+      '<div class="ov-hero-main">' +
+        '<span class="ov-eyebrow">Total value across ' + workspaces.length + (workspaces.length === 1 ? " workspace" : " workspaces") + "</span>" +
+        '<span class="ov-big">' + escapeHtml(formatPrice(grand)) + ' <small>' + escapeHtml(currency()) + "</small></span>" +
+        '<div class="ov-split" role="img" aria-label="Owned ' + ownedPct + ' percent, still to buy ' + (grand > 0 ? 100 - ownedPct : 0) + ' percent">' +
+          '<span class="ov-split-owned" style="width:' + (grand > 0 ? ownedPct : 0) + '%"></span>' +
+          '<span class="ov-split-buy" style="width:' + (grand > 0 ? 100 - ownedPct : 0) + '%"></span>' +
+        "</div>" +
+        '<ul class="ov-legend">' +
+          '<li><i class="dot dot-owned"></i>Owned <strong>' + escapeHtml(money(paid)) + "</strong></li>" +
+          '<li><i class="dot dot-buy"></i>To buy <strong>' + escapeHtml(money(topay)) + "</strong></li>" +
+        "</ul>" +
+      "</div>" +
+      '<dl class="ov-tiles">' +
+        '<div class="ov-tile"><dt>Workspaces</dt><dd>' + workspaces.length + "</dd></div>" +
+        '<div class="ov-tile"><dt>Items</dt><dd>' + itemTotal + "</dd></div>" +
+        '<div class="ov-tile' + (attention.length ? " warn" : "") + '"><dt>Need attention</dt><dd>' + attention.length + "</dd></div>" +
+      "</dl>" +
+    "</section>";
+
+  const cards = rows.map(r => {
+    const ws = r.ws;
+    const total = r.o.paid + r.o.topay;
+    const pct = total > 0 ? Math.round(r.o.paid / total * 100) : 0;
+    const withImages = r.items.filter(i => i.images && i.images.length);
+    const thumbs = withImages.slice(0, 4).map(i => ovThumb(i, 48)).join("");
+    const more = r.items.length > 4 ? '<span class="ov-thumb ov-thumb-more">+' + (r.items.length - 4) + "</span>" : "";
+    const attn = r.b.repair + r.b.replace;
+    const chip = (n, label, tone) => n ? '<li class="ov-chip ' + tone + '"><strong>' + n + "</strong> " + label + "</li>" : "";
+    return '<article class="ov-card' + (ws.id === activeWorkspaceId ? " current" : "") + '">' +
+      '<header class="ov-head">' +
+        '<span class="ws-mark ov-mark" aria-hidden="true">' + escapeHtml(ws.emoji || (ws.name.trim()[0] || "W").toUpperCase()) + "</span>" +
+        '<div class="ov-titles">' +
+          '<h3 class="ov-name"><button type="button" class="ov-open" data-ws="' + escapeAttr(ws.id) + '">' + escapeHtml(ws.name) + "</button></h3>" +
+          '<p class="ov-meta">' + r.items.length + (r.items.length === 1 ? " item" : " items") + " · " + ws.sections.length + (ws.sections.length === 1 ? " section" : " sections") + "</p>" +
+        "</div>" +
+        (attn ? '<span class="ov-badge">' + attn + " need" + (attn === 1 ? "s" : "") + " attention</span>" : "") +
+      "</header>" +
+      (r.items.length
+        ? '<div class="ov-thumbs" aria-hidden="true">' + (thumbs || '<span class="ov-thumb ov-thumb-empty"></span>') + more + "</div>"
+        : '<p class="ov-empty">No items yet. Open this workspace to add the first one.</p>') +
+      '<div class="ov-body">' +
+        '<div class="ov-donut" role="img" aria-label="' + pct + ' percent of the value is owned" style="--p:' + pct + '"><span>' + pct + "%</span></div>" +
+        '<dl class="ov-metrics">' +
+          '<div><dt>Owned</dt><dd>' + escapeHtml(money(r.o.paid)) + "</dd></div>" +
+          '<div><dt>To buy</dt><dd>' + escapeHtml(money(r.o.topay)) + "</dd></div>" +
+          '<div><dt>Total</dt><dd>' + escapeHtml(money(total)) + "</dd></div>" +
+        "</dl>" +
+      "</div>" +
+      '<ul class="ov-chips">' +
+        chip(r.b.buy, "to buy", "tone-buy") + chip(r.b.owned, "owned", "tone-owned") +
+        chip(r.b.repair, "repair", "tone-warn") + chip(r.b.replace, "replace", "tone-danger") + chip(r.b.off, "off", "tone-off") +
+      "</ul>" +
+    "</article>";
+  }).join("");
+
+  const shown = attention.slice(0, 6);
+  const panel =
+    '<aside class="ov-panel" aria-label="Needs attention">' +
+      '<h3>Needs attention</h3>' +
+      (shown.length
+        ? '<ul class="ov-attn">' + shown.map(a =>
+            '<li><button type="button" class="ov-attn-row" data-ws="' + escapeAttr(a.ws.id) + '" data-item="' + escapeAttr(a.item.id) + '">' +
+              ovThumb(a.item, 40) +
+              '<span class="ov-attn-text"><span class="ov-attn-name">' + escapeHtml(a.item.nameEn) + "</span>" +
+              '<span class="ov-attn-meta">' + escapeHtml(a.ws.name) + " · " + escapeHtml(a.kind) + (a.days >= 0 && a.rank === 2 ? " " + a.days + " days" : "") + "</span></span>" +
+            "</button></li>").join("") + "</ul>" +
+          (attention.length > shown.length ? '<p class="ov-more">and ' + (attention.length - shown.length) + " more</p>" : "")
+        : '<p class="ov-clear">Nothing needs attention. Everything is current.</p>') +
+    "</aside>";
+
   const wrap = document.createElement("section");
   wrap.className = "overview";
-  wrap.innerHTML =
-    '<div class="ov-summary">' +
-      [["Workspaces", String(workspaces.length)], ["Items", String(sum("items"))], ["Owned", fmt(sum("paid"))],
-       ["To buy", fmt(sum("topay"))], ["Total", fmt(sum("paid") + sum("topay"))], ["Need attention", String(sum("attention"))]]
-        .map(p => '<div class="ov-kpi"><span class="ov-label">' + p[0] + '</span><span class="ov-value">' + escapeHtml(p[1]) + "</span></div>").join("") +
-    "</div>" +
-    '<div class="ov-grid">' +
-      rows.map(r => {
-        const ws = r.ws;
-        return '<article class="ov-card">' +
-          '<button type="button" class="ov-open" data-ws="' + escapeAttr(ws.id) + '">' +
-            '<span class="ws-mark ov-mark" aria-hidden="true">' + escapeHtml(ws.emoji || (ws.name.trim()[0] || "W").toUpperCase()) + "</span>" +
-            '<span class="ov-name">' + escapeHtml(ws.name) + "</span>" +
-            '<span class="ov-meta">' + workspaceItems(ws).length + " items · " + ws.sections.length + " sections</span>" +
-          "</button>" +
-          '<dl class="ov-stats">' +
-            '<div><dt>Owned</dt><dd>' + escapeHtml(fmt(r.o.paid)) + "</dd></div>" +
-            '<div><dt>To buy</dt><dd>' + escapeHtml(fmt(r.o.topay)) + "</dd></div>" +
-            '<div><dt>Attention</dt><dd class="' + (r.o.attention ? "warn" : "") + '">' + r.o.attention + "</dd></div>" +
-          "</dl>" +
-        "</article>";
-      }).join("") +
-      '<button type="button" class="ov-new" id="ov-new-ws"><span class="plus">+</span><span>New workspace</span></button>' +
+  wrap.innerHTML = hero +
+    '<div class="ov-layout">' +
+      '<div class="ov-grid">' + cards +
+        '<button type="button" class="ov-new" id="ov-new-ws"><span class="plus">+</span><span>New workspace</span></button>' +
+      "</div>" + panel +
     "</div>";
   container.appendChild(wrap);
   wrap.addEventListener("click", (e) => {
-    const open = e.target.closest("[data-ws]");
-    if (open) { showWorkspace(open.dataset.ws); return; }
+    const row = e.target.closest("[data-ws]");
+    if (row) {
+      const itemId = row.dataset.item;
+      showWorkspace(row.dataset.ws);
+      if (itemId) {
+        const target = document.querySelector('.card[data-id="' + itemId + '"]');
+        if (target) target.scrollIntoView({ block: "center" });
+      }
+      return;
+    }
     if (e.target.closest("#ov-new-ws")) openWorkspaceDialog(null);
   });
 }

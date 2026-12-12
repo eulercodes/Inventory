@@ -19,6 +19,8 @@
 | `css/layout.css` | App shell, sidebar, header, stat strip, sections, overview, floating controls, toasts |
 | `css/card.css` | Product card, card menu, badges |
 | `css/dialogs.css` | Dialog shell and every dialog's contents |
+| `css/overview.css` | The Overview page: hero, workspace cards, attention list |
+| `css/glass.css` | The liquid glass material and ambient backdrop. Loaded last, so removing it gives the flat look |
 | `js/NN-name.js` | 23 classic scripts that share one global scope, loaded in filename order |
 
 There is no bundler and no module system. Scripts run in the order listed in `src/partials/scripts.html`, which is the filename order, so a function declared in a later file can be called from an earlier one at run time but not while the earlier file is still loading. Top-level statements that touch the DOM or other files' state must live in the file that follows the code they depend on. The script order check in `npm run check` keeps the list and the folder in sync.

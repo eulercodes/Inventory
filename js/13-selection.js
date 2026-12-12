@@ -274,9 +274,9 @@ function daysSince(dateKey) {
   return Math.floor((new Date() - d) / 86400000);
 }
 
-function computeReminders() {
+function computeReminders(items) {
   const out = [];
-  state.items.forEach(i => {
+  (items || state.items).forEach(i => {
     if (!i.enabled) return;
     if (!i.checked) {
       const d = daysSince(i.addedAt);

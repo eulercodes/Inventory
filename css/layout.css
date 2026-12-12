@@ -761,26 +761,6 @@ main { max-width: 1560px; padding: 0 28px 120px; margin: 0; }
 .add-card:hover, .add-section-panel:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); box-shadow: none; transform: none; }
 .add-section-panel { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; font-weight: 600; }
 
-.overview { display: flex; flex-direction: column; gap: 20px; }
-.ov-summary { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(130px, 1fr); overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
-.ov-kpi { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-left: 1px solid var(--border); }
-.ov-kpi:first-child { border-left: 0; }
-.ov-label { font-size: 12px; color: var(--muted); }
-.ov-value { font-size: 20px; font-weight: 650; }
-.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.ov-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--card-shadow); transition: border-color 0.15s, box-shadow 0.15s; }
-.ov-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--card-hover-shadow); }
-.ov-open { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; padding: 0; border: 0; background: transparent; text-align: left; color: var(--text); }
-.ov-mark { grid-row: span 2; width: 40px; height: 40px; font-size: 18px; border-radius: 10px; }
-.ov-name { font-size: 16px; font-weight: 650; }
-.ov-meta { font-size: 13px; color: var(--muted); }
-.ov-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--border); }
-.ov-stats dt { font-size: 12px; color: var(--muted); }
-.ov-stats dd { margin: 2px 0 0; font-size: 14px; font-weight: 650; }
-.ov-stats dd.warn { color: var(--warning); }
-.ov-new { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 160px; border: 1.5px dashed var(--border); border-radius: 14px; background: transparent; color: var(--muted); font-weight: 600; }
-.ov-new .plus { font-size: 22px; line-height: 1; }
-.ov-new:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 body.overview-mode .toolbar, body.overview-mode .filter-bar, body.overview-mode #totals { display: none; }
 
 .bulk-bar { position: fixed; left: calc(50% + var(--sidebar-w) / 2); bottom: 20px; z-index: 120; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - var(--sidebar-w) - 32px); padding: 10px 12px; transform: translateX(-50%); border: 1px solid var(--border); border-radius: 14px; background: var(--panel); box-shadow: var(--raise-lg); }

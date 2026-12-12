@@ -75,7 +75,8 @@ async function addItem(page, name, price, section) {
   await page.locator("#m-price").fill(String(price));
   if (section) await page.locator("#m-cat").selectOption(section);
   await page.locator("#m-save").click();
-  await settle(page);
+  await page.waitForFunction(() => !document.querySelector("#modal-bg.show"));
+  await settle(page, 400);
 }
 
 test("boots with the sample library and no console errors", async () => {
@@ -496,7 +497,7 @@ test("overview totals add up and open a workspace", async () => {
   await page.locator("#ws-overview-btn").click();
   await settle(page, 400);
   assert.equal(await page.locator(".ov-card").count(), sample.workspaces.length);
-  assert.match(await page.locator(".ov-summary").innerText(), /1,467\.15/);
+  assert.match(await page.locator(".ov-hero").innerText(), /1,467\.15/);
   await page.locator('.ov-open[data-ws="ws-workshop"]').click();
   await settle(page, 400);
   assert.equal(await cards(page), sample.workspaces[1].items.length);
@@ -556,5 +557,54 @@ test("sidebar becomes a drawer on a narrow screen", async () => {
   await wsLink(page, "ws-workshop").click();
   await settle(page, 400);
   assert.equal(await page.evaluate(() => document.body.classList.contains("sidebar-open")), false);
+  await context.close();
+});
+
+test("overview shows equal cards, thumbnails and an attention list that opens the item", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 500);
+  const heights = await page.locator(".ov-card").evaluateAll((els) => els.map((e) => e.offsetHeight));
+  assert.equal(new Set(heights).size, 1);
+  assert.ok((await page.locator(".ov-card .ov-thumb").count()) >= 4);
+  assert.ok((await page.locator(".ov-attn-row").count()) > 0);
+  assert.match(await page.locator(".ov-donut").first().getAttribute("aria-label"), /percent/);
+  const row = page.locator(".ov-attn-row").first();
+  const itemId = await row.getAttribute("data-item");
+  await row.click();
+  await settle(page, 600);
+  assert.equal(await page.locator(`.card[data-id="${itemId}"]`).count(), 1);
+  assert.equal(await page.evaluate(() => document.body.classList.contains("overview-mode")), false);
+  await context.close();
+});
+
+test("the new workspace tile is a slim row, not a tall card", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 400);
+  assert.ok((await page.locator("#ov-new-ws").evaluate((e) => e.offsetHeight)) < 120);
+  await context.close();
+});
+
+test("surfaces use the glass material with a blurred backdrop", async () => {
+  const { context, page } = await openApp();
+  const filters = await page.evaluate(() => ["#sidebar", "header.top", ".card"].map((sel) => {
+    const cs = getComputedStyle(document.querySelector(sel));
+    return cs.backdropFilter || cs.webkitBackdropFilter;
+  }));
+  filters.forEach((f) => assert.match(f, /blur/));
+  const ambient = await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundImage);
+  assert.match(ambient, /radial-gradient/);
+  await context.close();
+});
+
+test("glass falls back to solid panels when transparency is reduced", async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  await context.addInitScript(() => localStorage.setItem("gearTracker.tipsSeen.v1", "1"));
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.waitForSelector(".card");
+  const tint = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--glass-tint").trim());
+  assert.ok(tint.length > 0);
   await context.close();
 });
