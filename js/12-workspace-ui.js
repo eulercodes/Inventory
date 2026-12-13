@@ -12,6 +12,10 @@ function workspaceLabel(ws) {
 function renderSidebar() {
   const list = document.getElementById("ws-list");
   if (!list) return;
+  const focused = document.activeElement;
+  const focusKey = focused && list.contains(focused)
+    ? (focused.dataset.ws ? "ws:" + focused.dataset.ws : (focused.dataset.wsEdit ? "edit:" + focused.dataset.wsEdit : ""))
+    : "";
   list.innerHTML = workspaces.map(ws => {
     const items = workspaceItems(ws);
     const active = !overviewMode && ws.id === activeWorkspaceId;
@@ -25,6 +29,11 @@ function renderSidebar() {
       '<button type="button" class="icon-btn ws-edit" data-ws-edit="' + escapeAttr(ws.id) + '" aria-label="Edit workspace ' + escapeAttr(ws.name) + '" title="Edit workspace">' + PENCIL_SVG + "</button>" +
       "</li>";
   }).join("");
+  if (focusKey) {
+    const sel = focusKey.startsWith("ws:") ? '[data-ws="' + focusKey.slice(3) + '"]' : '[data-ws-edit="' + focusKey.slice(5) + '"]';
+    const again = list.querySelector(sel);
+    if (again) again.focus({ preventScroll: true });
+  }
   const ov = document.getElementById("ws-overview-btn");
   if (ov) {
     ov.classList.toggle("active", overviewMode);
@@ -34,6 +43,7 @@ function renderSidebar() {
   const heading = document.getElementById("ws-title");
   if (heading) heading.textContent = overviewMode ? "Overview" : (ws ? workspaceLabel(ws) : "");
   document.body.classList.toggle("overview-mode", overviewMode);
+  document.body.classList.toggle("lite-glass", document.querySelectorAll(".card").length > LITE_GLASS_CARDS);
   const sub = document.getElementById("ws-sub");
   if (sub) {
     const n = overviewMode ? workspaces.length : state.items.length;

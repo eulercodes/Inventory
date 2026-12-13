@@ -239,6 +239,7 @@ async function reconnectPendingHandle() {
 }
 
 async function tryFetchJSON() {
+  if (location.protocol === "file:") return { ok: false, reason: "file", detail: "opened from disk" };
   try {
     const res = await fetch(JSON_PATH, { cache: "no-store" });
     if (!res.ok) return { ok: false, reason: "missing", detail: "HTTP " + res.status };

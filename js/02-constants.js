@@ -15,6 +15,7 @@ const CAN_PICK_DIR = typeof window.showDirectoryPicker === "function";
 const JSON_FILENAME = "LIBRARY.json";
 const JSON_PATH = "./" + JSON_FILENAME;
 const FILE_VERSION = 9;
+const LITE_GLASS_CARDS = 60;
 const DEFAULT_SECTION = "Other";
 const DEFAULT_TITLE = "Inventory";
 const DEFAULT_EMOJI = "📦";

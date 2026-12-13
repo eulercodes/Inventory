@@ -58,7 +58,7 @@ When the page is served together with a `LIBRARY.json`, that file loads automati
 
 ## Working with items
 
-Open the quick menu (the round `+` button at the bottom left) and choose **Add new item**, or press `n`. You can also click the **Add item** tile in a section.
+Open the quick menu (the round `+` button at the bottom right) and choose **Add new item**, or press `n`. You can also click the **Add item** tile in a section.
 
 | Field | Notes |
 | :-- | :-- |

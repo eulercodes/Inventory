@@ -4,6 +4,25 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-13
+
+Bug fixes from a sweep of the whole interface. No change to the library format.
+
+### Fixed
+
+- Quick menu entries lost their text when the pointer was over them, for example after scrolling the page with the menu open. The app's tooltip script removes a button's `title` while it is hovered, and the labels were drawn from that attribute. Labels are now real text
+- Escape did not close the Tips and help, Reminders and shop chooser dialogs
+- Closing a dialog now returns keyboard focus to the button that opened it, and switching workspace from the keyboard keeps focus on the sidebar instead of dropping it to the page
+- A section whose status groups were collapsed, with long item names, made the whole page scroll sideways
+- Large libraries scrolled slowly because every card was blurred. Above 60 cards the cards use a lighter, unblurred glass
+- Opening the page from disk logged a console error for the blocked fetch. It now goes straight to the welcome dialog
+- Help and setup text still described the old layout (the dark mode switch at the top right, the add button at the bottom left, the On/Off switch)
+
+### Added
+
+- `js/24-focus.js` for focus restoration
+- Seven regression tests covering the fixes above (51 in total)
+
 ## [2.1.0] - 2026-12-12
 
 Liquid glass interface and a redesigned Overview. No change to the library format.
@@ -141,7 +160,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/eulercodes/Inventory/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/eulercodes/Inventory/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/eulercodes/Inventory/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/eulercodes/Inventory/compare/v1.1.0...v1.2.0

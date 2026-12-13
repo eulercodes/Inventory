@@ -96,7 +96,7 @@ document.addEventListener("keydown", (e) => {
     if (setupDismissable()) { e.preventDefault(); closeSetup(); }
     return;
   }
-  const stack = [["hotkeys-bg", "hk-close"], ["settings-bg", "settings-close"], ["buylist-bg", "bl-close"], ["specs-view-bg", "specs-view-close"], ["section-bg", "s-cancel"], ["modal-bg", "m-cancel"]];
+  const stack = [["hotkeys-bg", "hk-close"], ["settings-bg", "settings-close"], ["buylist-bg", "bl-close"], ["specs-view-bg", "specs-view-close"], ["section-bg", "s-cancel"], ["modal-bg", "m-cancel"], ["help-bg", "help-close-btn"], ["reminders-bg", "reminders-close-btn"], ["provider-choice-bg", "provider-choice-cancel"]];
   for (const [bg, btn] of stack) {
     if (document.getElementById(bg).classList.contains("show")) {
       e.preventDefault();

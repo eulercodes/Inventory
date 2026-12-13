@@ -608,3 +608,98 @@ test("glass falls back to solid panels when transparency is reduced", async () =
   assert.ok(tint.length > 0);
   await context.close();
 });
+
+test("quick menu labels are real text and stay visible while hovered", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.querySelector(".fab-main").click());
+  await settle(page, 400);
+  const labels = await page.locator(".fab-menu .fab-label").allInnerTexts();
+  assert.ok(labels.length >= 10);
+  assert.ok(labels.every((t) => t.trim().length > 2));
+  const reset = page.locator(".fab-menu .fab-mini", { hasText: "Reset all acquired" });
+  await reset.hover();
+  await settle(page, 800);
+  assert.equal(await reset.locator(".fab-label").innerText(), "Reset all acquired");
+  assert.equal(await reset.locator(".fab-label").evaluate((e) => getComputedStyle(e).visibility), "visible");
+  await context.close();
+});
+
+test("Escape closes the help and reminders dialogs", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.getElementById("help-btn").click());
+  await settle(page, 300);
+  assert.equal(await page.locator("#help-bg.show").count(), 1);
+  await page.keyboard.press("Escape");
+  await settle(page, 300);
+  assert.equal(await page.locator("#help-bg.show").count(), 0);
+  await page.evaluate(() => document.getElementById("reminders-btn").click());
+  await settle(page, 300);
+  await page.keyboard.press("Escape");
+  await settle(page, 300);
+  assert.equal(await page.locator("#reminders-bg.show").count(), 0);
+  await context.close();
+});
+
+test("focus returns to the button that opened a dialog", async () => {
+  const { context, page } = await openApp();
+  for (const id of ["filters-btn", "hotkeys-btn", "buylist-btn"]) {
+    await page.locator(`#${id}`).click();
+    await settle(page, 400);
+    await page.keyboard.press("Escape");
+    await settle(page, 300);
+    assert.equal(await page.evaluate(() => document.activeElement.id), id);
+  }
+  await context.close();
+});
+
+test("keyboard focus stays on the workspace link after switching", async () => {
+  const { context, page } = await openApp();
+  await page.locator('.ws-link[data-ws="ws-workshop"]').focus();
+  await page.keyboard.press("Enter");
+  await settle(page, 500);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.ws), "ws-workshop");
+  await context.close();
+});
+
+test("long names never cause horizontal scrolling, even with collapsed sections", async () => {
+  const { context, page } = await openApp();
+  await addItem(page, "A very long item name that keeps going and going and going and going and going until it is far wider than any card could hold", 5, "Camping");
+  await page.locator("#collapse-all-btn").click();
+  await settle(page, 600);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert.ok(overflow <= 1, `horizontal overflow of ${overflow}px`);
+  await context.close();
+});
+
+test("large libraries switch to lighter glass", async () => {
+  const lib = JSON.parse(readFileSync(join(root, "LIBRARY.json"), "utf8"));
+  const items = [];
+  for (let i = 0; i < 70; i++) {
+    items.push({ id: `bulk-${i}`, category: "Camping", nameEn: `Bulk item ${i}`, count: 1, images: [], checked: false, enabled: true, order: i, price: 10 + i, inStock: true, purchase: { cash: true, bnpl: [] }, extraCosts: [] });
+  }
+  lib.workspaces = [{ id: "ws-bulk", name: "Bulk", emoji: "", categories: ["Camping"], items }];
+  lib.activeWorkspace = "ws-bulk";
+  const file = join(tmpdir(), `inventory-bulk-${process.pid}.json`);
+  writeFileSync(file, JSON.stringify(lib));
+  const { context, page } = await openApp();
+  assert.equal(await page.evaluate(() => document.body.classList.contains("lite-glass")), false);
+  await page.setInputFiles("#import-json-file", file);
+  await settle(page, 800);
+  if (await page.locator("#confirm-bg.show").count()) await page.locator("#confirm-ok").click();
+  await settle(page, 1500);
+  assert.equal(await page.evaluate(() => document.body.classList.contains("lite-glass")), true);
+  assert.equal(await page.locator(".card").first().evaluate((e) => getComputedStyle(e).backdropFilter), "none");
+  await context.close();
+});
+
+test("opening from disk shows the welcome dialog without console errors", async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto("file://" + join(root, "index.html"));
+  await page.waitForSelector("#setup-bg.show");
+  assert.deepEqual(errors, []);
+  await context.close();
+});

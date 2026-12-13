@@ -778,7 +778,7 @@ body.overview-mode .toolbar, body.overview-mode .filter-bar, body.overview-mode 
 .fab-add-wrap.open .fab-menu { display: flex; }
 .fab-mini { position: relative; display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text); box-shadow: none; font-size: 14px; font-weight: 550; text-align: left; }
 .fab-mini svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
-.fab-mini::after { content: attr(title); }
+.fab-label { flex: 1; min-width: 0; text-align: left; }
 .fab-mini:hover { background: var(--panel-2); color: var(--text); box-shadow: none; }
 .fab-mini.fab-danger, .fab-mini.fab-danger svg { color: var(--danger); }
 .fab-mini.fab-danger:hover { background: var(--danger-soft); }
@@ -827,3 +827,4 @@ header.top.compact #stat-cards { grid-template-columns: repeat(auto-fit, minmax(
 .stat, .stat:first-child { flex: 1 1 128px; }
 header.top.compact #stat-cards .stat { flex-basis: 110px; }
 @media (max-width: 600px) { #stat-cards { flex-wrap: nowrap; overflow-x: auto; } .stat, .stat:first-child { flex: 0 0 132px; } }
+.deck-names { display: block; }
