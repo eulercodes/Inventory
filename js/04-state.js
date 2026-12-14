@@ -4,7 +4,8 @@ function defaultView() {
   return {
     items:    { on: true, sort: "total", dir: "desc" },
     sections: { on: true, sort: "total", dir: "desc" },
-    filters:  { q: "", min: null, max: null, status: [], showDisabled: true },
+    filters:  { q: "", min: null, max: null, status: [], categories: [], showDisabled: true },
+    layout: "sections",
     pinnedSections: [],
     stats: { visible: STAT_DEFAULT_VISIBLE.slice(), volumeBasis: "packed" },
     buylist: { cols: BL_DEFAULT_COLS.slice(), link: "full" },
@@ -53,8 +54,10 @@ function parseView(raw) {
     v.filters.max = (f.max == null || f.max === "") ? null : Math.max(0, toNumber(f.max, 0));
     v.filters.status = Array.isArray(f.status)
       ? f.status.map(x => String(x)).filter(x => STATUS_KEYS.indexOf(x) >= 0) : [];
+    v.filters.categories = Array.isArray(f.categories) ? f.categories.filter(x => typeof x === "string").map(cleanName).filter(Boolean) : [];
     v.filters.showDisabled = toBool(f.showDisabled, true);
   }
+  v.layout = pick(raw.layout, ["sections", "combined"], "sections");
   v.pinnedSections = Array.isArray(raw.pinnedSections)
     ? raw.pinnedSections.filter(x => typeof x === "string").map(cleanName).filter(Boolean) : [];
   const st = raw.stats;

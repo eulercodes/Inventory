@@ -97,6 +97,20 @@ Create sections from the quick menu with **Add new section**. Drag the grip hand
 
 The cards at the top show owned value, value still to buy, overall total, extra costs, discount total, items needing attention, total weight and total volume. The weight and volume cards tell you how many items are missing data. Use the display settings button next to **Collapse all** to choose which cards are visible and how volume is calculated.
 
+## Finding things
+
+Under the toolbar, the quick filter row narrows the list as you type or click.
+
+| Control | What it does |
+| :-- | :-- |
+| Search box | Matches name, second name, note and section. `Esc` clears it. Press `/` anywhere to jump to it |
+| Section chips | Click one or more sections to show only those. **All sections** resets. Each chip shows how many items the section has |
+| Status chips | To buy, Owned, Needs repair, To replace. **Hide switched off** hides items you switched off |
+| By section / One list | By section shows each section as its own block. One list merges everything into one list, keeps the status groups and tags each card with its section |
+| Clear filters | Appears when anything is filtered |
+
+These choices belong to the workspace and are saved in the library file. When nothing matches, the list says so and offers **Clear filters**.
+
 ## Filters, sorting and search
 
 Open **Filters & sorting** or press `/` to jump to search. You can filter by text, price range and status, show or hide switched-off items, and sort items and sections by different criteria. Your choices are saved in the library file, so they come back next time.

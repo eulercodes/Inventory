@@ -26,8 +26,10 @@ function cardFlagsHtml(item) {
   if (!item.checked && item.inStock === false) flags.push({ label: "Out of stock", html: '<span class="flag flag-warning">' + FLAG_WARN_SVG + 'Out of stock</span>' });
   if (!item.checked && !(Number(item.price) > 0)) flags.push({ label: "No price", html: '<span class="flag flag-warning">' + FLAG_WARN_SVG + 'No price</span>' });
   if ((pu.bnpl || []).length) flags.push({ label: "Instalments", html: '<span class="flag flag-info">Instalments</span>' });
-  const shown = flags.slice(0, 2).map(f => f.html);
-  const hidden = flags.slice(2);
+  const limit = view.layout === "combined" ? 1 : 2;
+  const shown = flags.slice(0, limit).map(f => f.html);
+  const hidden = flags.slice(limit);
+  if (view.layout === "combined") shown.unshift('<span class="flag flag-cat" title="Section">' + escapeHtml(item.category) + "</span>");
   if (hidden.length) {
     const names = hidden.map(f => f.label).join(", ");
     shown.push('<span class="flag flag-more" role="img" title="' + escapeAttr(names) + '" aria-label="' + hidden.length + ' more: ' + escapeAttr(names) + '">+' + hidden.length + '</span>');
@@ -184,6 +186,7 @@ function render() {
   }
 
   const layout = computeLayout();
+  renderQuickFilters();
 
   if (!state.sections.length) {
     const empty = document.createElement("div");
@@ -199,12 +202,13 @@ function render() {
     return;
   }
 
-  if (!layout.length) {
+  const nothingShown = !layout.length || (layout.length === 1 && layout[0].combined && !layout[0].items.length && filtersActive());
+  if (nothingShown) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
     empty.innerHTML =
       '<h2>Nothing matches the filters</h2>' +
-      '<p>Every section was filtered out. Loosen the filters to get your items back.</p>' +
+      '<p>No item matches the current search and filters. Clear them to get your items back.</p>' +
       '<div class="row"><button type="button" class="btn primary">Clear filters</button></div>';
     empty.querySelector("button").addEventListener("click", clearFilters);
     container.appendChild(empty);
@@ -219,6 +223,15 @@ function render() {
   updateCollapseAllButton();
 }
 
+function buildCombinedHeader(section, entry) {
+  section.dataset.combined = "1";
+  section.innerHTML =
+    '<div class="category-header">' +
+      '<h2>All items</h2>' +
+      '<span class="category-meta">' + combinedMetaHtml(entry.hidden) + '</span>' +
+    '</div>';
+}
+
 function buildSection(entry) {
   const name = entry.name;
   const section = document.createElement("section");
@@ -227,7 +240,8 @@ function buildSection(entry) {
   section.dataset.hidden = String(entry.hidden || 0);
   const colorIdx = Math.max(0, state.sections.indexOf(name)) % 6;
   section.style.setProperty("--sec", "var(--c" + (colorIdx + 1) + ")");
-  section.innerHTML =
+  if (entry.combined) buildCombinedHeader(section, entry);
+  else section.innerHTML =
     '<div class="category-header">' +
       '<button type="button" class="drag-handle section-handle" title="Drag to move this section." aria-label="Move section ' +
         escapeAttr(name) + '">' + GRIP_SVG + '</button>' +
@@ -240,15 +254,17 @@ function buildSection(entry) {
       '<span class="category-meta">' + sectionMetaHtml(name, entry.hidden) + '</span>' +
     '</div>';
 
-  section.querySelector(".section-edit").addEventListener("click", () => openSectionModal(name));
-  const secHandle = section.querySelector(".section-handle");
-  secHandle.addEventListener("pointerdown", (e) => startDrag(e, section, { kind: "section", name: name }));
-  const spin = section.querySelector(".pin-badge");
-  if (spin) spin.addEventListener("click", () => {
-    view.pinnedSections = view.pinnedSections.filter(n => n !== name);
-    persist();
-    render();
-  });
+  if (!entry.combined) {
+    section.querySelector(".section-edit").addEventListener("click", () => openSectionModal(name));
+    const secHandle = section.querySelector(".section-handle");
+    secHandle.addEventListener("pointerdown", (e) => startDrag(e, section, { kind: "section", name: name }));
+    const spin = section.querySelector(".pin-badge");
+    if (spin) spin.addEventListener("click", () => {
+      view.pinnedSections = view.pinnedSections.filter(n => n !== name);
+      persist();
+      render();
+    });
+  }
 
   let groups = entry.groups.slice();
   let addIdx = -1;
@@ -492,9 +508,10 @@ function buildAddCard(sectionName) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "add-card";
-  btn.title = 'Add an item to "' + sectionName + '"';
+  const target = sectionName || (view.filters.categories.length === 1 ? view.filters.categories[0] : defaultSectionName());
+  btn.title = 'Add an item to "' + target + '"';
   btn.innerHTML = '<span class="plus">+</span><span>Add item</span>';
-  btn.addEventListener("click", () => openModalForAdd(sectionName));
+  btn.addEventListener("click", () => openModalForAdd(target));
   return btn;
 }
 

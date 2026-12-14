@@ -12,6 +12,7 @@ function activeFilterCount() {
   if (f.q) n++;
   if (f.min != null || f.max != null) n++;
   if (f.status.length) n++;
+  if (f.categories.length) n++;
   if (!f.showDisabled) n++;
   return n;
 }
@@ -118,6 +119,7 @@ function readFilterModal() {
       min: num("f-min"),
       max: num("f-max"),
       status: status,
+      categories: view.filters.categories.slice(),
       showDisabled: document.getElementById("f-disabled").checked
     },
     grouping: document.getElementById("f-group").checked

@@ -38,8 +38,10 @@ function serializeView(v, sections) {
       min: v.filters.min,
       max: v.filters.max,
       status: v.filters.status.slice(),
+      categories: v.filters.categories.filter(n => sections.indexOf(n) >= 0),
       showDisabled: !!v.filters.showDisabled
     },
+    layout: v.layout,
     pinnedSections: v.pinnedSections.filter(n => sections.indexOf(n) >= 0),
     stats: { visible: v.stats.visible.slice(), volumeBasis: v.stats.volumeBasis },
     buylist: { cols: v.buylist.cols.slice(), link: v.buylist.link },

@@ -66,8 +66,8 @@ function sectionMetaHtml(name, hidden) {
 }
 
 function findSectionEl(name) {
-  return Array.from(document.querySelectorAll("#content > .category"))
-    .find(el => el.dataset.section === name) || null;
+  const list = Array.from(document.querySelectorAll("#content > .category"));
+  return list.find(el => el.dataset.section === name) || list.find(el => el.dataset.combined === "1") || null;
 }
 
 const metaQueue = new Set();
@@ -81,7 +81,7 @@ function flushSectionMeta() {
     const el = findSectionEl(n);
     if (!el) return;
     const meta = el.querySelector(".category-meta");
-    if (meta) meta.innerHTML = sectionMetaHtml(n, el.dataset.hidden);
+    if (meta) meta.innerHTML = el.dataset.combined === "1" ? combinedMetaHtml(el.dataset.hidden) : sectionMetaHtml(n, el.dataset.hidden);
   });
 }
 
@@ -92,12 +92,13 @@ function refreshSectionMeta(name) {
 
 function filtersActive() {
   const f = view.filters;
-  return !!(f.q || f.min != null || f.max != null || f.status.length || !f.showDisabled);
+  return !!(f.q || f.min != null || f.max != null || f.status.length || f.categories.length || !f.showDisabled);
 }
 
 function passesFilter(i) {
   const f = view.filters;
   if (!f.showDisabled && !i.enabled) return false;
+  if (f.categories.length && f.categories.indexOf(i.category) === -1) return false;
   if (f.status.length && i.enabled && f.status.indexOf(itemStatus(i)) === -1) return false;
   if (f.min != null && (Number(i.price) || 0) < f.min) return false;
   if (f.max != null && (Number(i.price) || 0) > f.max) return false;
@@ -134,7 +135,42 @@ function splitGroups(items) {
   return out;
 }
 
+function combinedMetaHtml(hidden) {
+  const all = state.items;
+  const h = Number(hidden) || 0;
+  const on = all.filter(i => i.enabled);
+  let total = 0;
+  on.forEach(i => { total += lineTotal(i); });
+  const attention = all.filter(needsAttention).length;
+  return (h ? (all.length - h) + " of " + all.length + " shown" : all.length + " item" + (all.length !== 1 ? "s" : "")) +
+    (attention ? " · <strong class=\"attn-count\">" + attention + " need" + (attention === 1 ? "s" : "") + " attention</strong>" : "") +
+    " · Total: <strong>" + formatPrice(total) + "</strong> " + escapeHtml(currency());
+}
+
+function arrangeCombined(list) {
+  const rank = new Map(state.sections.map((s, n) => [s, n]));
+  const manual = list.slice().sort((a, b) => ((rank.get(a.category) || 0) - (rank.get(b.category) || 0)) || ((a.order || 0) - (b.order || 0)));
+  if (!view.items.on || view.items.sort === "manual") return manual;
+  return arrangeWithPins(manual, it => it.pinned, ITEM_SORTS[view.items.sort], view.items.dir);
+}
+
+function computeCombinedLayout() {
+  state.items.forEach(item => { if (state.sections.indexOf(item.category) < 0) state.sections.push(item.category); });
+  const visible = view.items.on ? state.items.filter(passesFilter) : state.items.slice();
+  const entry = {
+    name: "",
+    combined: true,
+    idx: 0,
+    hidden: state.items.length - visible.length,
+    items: arrangeCombined(visible),
+    stats: null
+  };
+  entry.groups = splitGroups(entry.items);
+  return [entry];
+}
+
 function computeLayout() {
+  if (view.layout === "combined") return computeCombinedLayout();
   const buckets = new Map(state.sections.map(s => [s, []]));
   state.items.forEach(item => {
     if (!buckets.has(item.category)) { buckets.set(item.category, []); state.sections.push(item.category); }

@@ -50,7 +50,7 @@ The interface uses a liquid glass look. Split your stuff into **workspaces** suc
 
 - Compact cards with one fixed size collapsed and one fixed size expanded, and a single actions menu
 - Drag and drop to reorder, select mode for bulk changes, starred items that jump to the top
-- Filters, sorting and search, saved per workspace
+- A quick filter row with search, section chips and status chips, and a one-list layout that merges sections. Filters, sorting and layout are saved per workspace
 - Undo and redo with a full action history, and custom keyboard shortcuts
 - Reminders for items stuck in To buy or Needs repair for 30 days or more
 

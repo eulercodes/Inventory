@@ -26,7 +26,7 @@ Unknown keys at the top level, on workspaces and on items are preserved when the
 | `name` | string | Shown in the sidebar. Unique, compared case-insensitively |
 | `emoji` | string | Optional icon, up to four characters |
 | `categories` | string[] | Section names in display order |
-| `view` | object | Saved filters, sorting, stat cards and collapsed groups. Managed by the app |
+| `view` | object | Saved layout (`sections` or `combined`), filters including `categories`, sorting, stat cards and collapsed groups. Managed by the app |
 | `items` | object[] | The items |
 
 ## Item

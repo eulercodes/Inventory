@@ -250,11 +250,18 @@ test("toggles dark mode", async () => {
   await context.close();
 });
 
-test("renders on a narrow viewport without horizontal overflow", async () => {
-  const { context, page } = await openApp({ viewport: { width: 390, height: 844 } });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.ok(overflow <= 1, `horizontal overflow of ${overflow}px`);
+test("renders on a phone without horizontal overflow in both layouts", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await context.addInitScript(() => localStorage.setItem("gearTracker.tipsSeen.v1", "1"));
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.waitForSelector(".card");
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  assert.ok((await overflow()) <= 1, `horizontal overflow of ${await overflow()}px`);
   assert.equal(await cards(page), activeCount);
+  await page.locator('#quick-filters [data-layout="combined"]').click();
+  await settle(page, 600);
+  assert.ok((await overflow()) <= 1, `horizontal overflow of ${await overflow()}px in one list`);
   await context.close();
 });
 
@@ -701,5 +708,94 @@ test("opening from disk shows the welcome dialog without console errors", async 
   await page.goto("file://" + join(root, "index.html"));
   await page.waitForSelector("#setup-bg.show");
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+const qfChip = (page, attr, value) => page.locator(`#quick-filters [${attr}="${value}"]`);
+
+test("one list layout merges the sections and tags each card with its section", async () => {
+  const { context, page } = await openApp();
+  await page.locator('#quick-filters [data-layout="combined"]').click();
+  await settle(page, 600);
+  assert.equal(await page.locator(".category").count(), 1);
+  assert.equal(await page.locator(".category-header h2").innerText(), "All items");
+  assert.equal(await cards(page), activeCount);
+  assert.ok((await page.locator(".card .flag-cat").count()) >= activeCount);
+  assert.equal(await page.locator(".card").first().evaluate((e) => e.offsetHeight), await page.locator(".card").last().evaluate((e) => e.offsetHeight));
+  await page.locator('#quick-filters [data-layout="sections"]').click();
+  await settle(page, 500);
+  assert.ok((await page.locator(".category").count()) >= 2);
+  await context.close();
+});
+
+test("section chips narrow the list in both layouts and All restores it", async () => {
+  const { context, page } = await openApp();
+  await qfChip(page, "data-cat", "Kitchen").click();
+  await settle(page, 500);
+  const kitchen = sample.workspaces[0].items.filter((i) => i.category === "Kitchen").length;
+  assert.equal(await cards(page), kitchen);
+  assert.equal(await qfChip(page, "data-cat", "Kitchen").getAttribute("aria-pressed"), "true");
+  await page.locator('#quick-filters [data-layout="combined"]').click();
+  await settle(page, 500);
+  assert.equal(await cards(page), kitchen);
+  await qfChip(page, "data-cat", "").click();
+  await settle(page, 500);
+  assert.equal(await cards(page), activeCount);
+  await context.close();
+});
+
+test("status chips and the quick search filter items, and Escape clears the search", async () => {
+  const { context, page } = await openApp();
+  await qfChip(page, "data-status", "repair").click();
+  await settle(page, 500);
+  assert.ok((await cards(page)) >= 1 && (await cards(page)) < activeCount);
+  await qfChip(page, "data-status", "repair").click();
+  await settle(page, 400);
+  await page.locator("#qf-search").fill("kettle");
+  await settle(page, 700);
+  assert.equal(await cards(page), 1);
+  await page.locator("#qf-search").press("Escape");
+  await settle(page, 600);
+  assert.equal(await cards(page), activeCount);
+  await context.close();
+});
+
+test("no matches shows a clear message and Clear filters brings everything back", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#qf-search").fill("zzzz-no-such-item");
+  await settle(page, 700);
+  assert.equal(await cards(page), 0);
+  assert.match(await page.locator(".empty-state").innerText(), /No item matches/);
+  await page.locator("#quick-filters .qf-clear").click();
+  await settle(page, 600);
+  assert.equal(await cards(page), activeCount);
+  await context.close();
+});
+
+test("layout and section filters are saved per workspace and survive the filters dialog", async () => {
+  const { context, page } = await openApp();
+  await page.locator('#quick-filters [data-layout="combined"]').click();
+  await qfChip(page, "data-cat", "Camping").click();
+  await settle(page, 500);
+  await page.locator("#filters-btn").click();
+  await settle(page, 400);
+  await page.locator("#f-apply").click();
+  await settle(page, 500);
+  assert.equal(await page.locator("#quick-filters [data-cat='Camping']").getAttribute("aria-pressed"), "true");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.evaluate(() => document.getElementById("export-json-btn").click())]);
+  const saved = join(tmpdir(), `inventory-layout-${process.pid}.json`);
+  await download.saveAs(saved);
+  const view = JSON.parse(readFileSync(saved, "utf8")).workspaces[0].view;
+  assert.equal(view.layout, "combined");
+  assert.deepEqual(view.filters.categories, ["Camping"]);
+  await context.close();
+});
+
+test("the search hotkey focuses the quick search", async () => {
+  const { context, page } = await openApp();
+  await page.locator(".page-title").click();
+  await page.keyboard.press("/");
+  await settle(page, 300);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "qf-search");
   await context.close();
 });

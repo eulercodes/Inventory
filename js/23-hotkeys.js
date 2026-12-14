@@ -1,5 +1,7 @@
 var HOTKEY_ACTIONS = [
   { id: "search", group: "Find and filter", label: "Search items", run: () => {
+    const quick = document.getElementById("qf-search");
+    if (quick && quick.offsetParent !== null) { quick.focus(); quick.select(); return; }
     openFilterModal();
     const on = document.getElementById("f-items-on");
     if (on && !on.checked) {

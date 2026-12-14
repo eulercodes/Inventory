@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-14
+
+A faster way to find things: search, section and status chips, and a one-list layout. Libraries from earlier versions open unchanged.
+
+### Added
+
+- Quick filter row under the toolbar: a search box, chips for each section with item counts, chips for To buy, Owned, Needs repair and To replace, a Hide switched off chip, and Clear filters. Chips update the list immediately and show their state to screen readers
+- One list layout. A switch above the list changes between By section and One list. One list merges every section into a single list under All items, keeps the status groups, tags each card with its section, and the Add item tile uses the selected section
+- Filters and layout are saved per workspace in the library file (`view.layout`, `view.filters.categories`)
+- A message when nothing matches the search or chips, with a button to clear them
+- Pressing `/` now focuses the quick search
+- Six regression tests (57 in total) and a phone test that uses real mobile emulation
+
+### Changed
+
+- The Filters & sorting dialog keeps the section chips when it is applied
+- On phones the chip rows scroll sideways instead of wrapping into many lines
+
 ## [2.1.1] - 2026-12-13
 
 Bug fixes from a sweep of the whole interface. No change to the library format.
@@ -160,7 +178,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/eulercodes/Inventory/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/eulercodes/Inventory/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/eulercodes/Inventory/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/eulercodes/Inventory/compare/v1.2.0...v2.0.0
