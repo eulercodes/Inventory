@@ -53,6 +53,46 @@ function renderSidebar() {
   }
 }
 
+let overviewQuery = "";
+
+function searchAllWorkspaces(q) {
+  const needle = q.toLowerCase();
+  const hits = [];
+  workspaces.forEach(ws => {
+    workspaceItems(ws).forEach(i => {
+      const hay = [i.nameEn, i.nameFa, i.category, ws.name].filter(Boolean).join(" ").toLowerCase();
+      if (hay.indexOf(needle) >= 0) hits.push({ ws: ws, item: i });
+    });
+  });
+  return hits;
+}
+
+function renderOverviewResults(wrap) {
+  const box = wrap.querySelector("#ov-results");
+  const layout = wrap.querySelector(".ov-layout");
+  if (!overviewQuery) {
+    box.hidden = true;
+    box.innerHTML = "";
+    layout.hidden = false;
+    return;
+  }
+  const hits = searchAllWorkspaces(overviewQuery);
+  layout.hidden = true;
+  box.hidden = false;
+  const shown = hits.slice(0, 60);
+  box.innerHTML =
+    '<h3>' + hits.length + (hits.length === 1 ? " result" : " results") + ' for "' + escapeHtml(overviewQuery) + '"</h3>' +
+    (hits.length
+      ? '<ul class="ov-hit-list">' + shown.map(h =>
+          '<li><button type="button" class="ov-attn-row" data-ws="' + escapeAttr(h.ws.id) + '" data-item="' + escapeAttr(h.item.id) + '">' +
+            ovThumb(h.item, 40) +
+            '<span class="ov-attn-text"><span class="ov-attn-name">' + escapeHtml(h.item.nameEn) + "</span>" +
+            '<span class="ov-attn-meta">' + escapeHtml(h.ws.name) + " · " + escapeHtml(h.item.category) + " · " + escapeHtml(formatPrice(lineTotal(h.item)) + " " + currency()) + "</span></span>" +
+          "</button></li>").join("") + "</ul>" +
+        (hits.length > shown.length ? '<p class="ov-more">Showing the first ' + shown.length + ". Narrow the search to see the rest.</p>" : "")
+      : '<p class="ov-clear">Nothing matches. Try a different word.</p>');
+}
+
 function workspaceBreakdown(items) {
   const b = { buy: 0, owned: 0, repair: 0, replace: 0, off: 0 };
   items.forEach(i => {
@@ -177,15 +217,36 @@ function renderOverview(container) {
         : '<p class="ov-clear">Nothing needs attention. Everything is current.</p>') +
     "</aside>";
 
+  const searchBar =
+    '<div class="ov-searchbar"><label class="qf-search"><span class="sr-only">Search all workspaces</span>' +
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>' +
+      '<input type="search" id="ov-search" placeholder="Search every workspace" autocomplete="off" value="' + escapeAttr(overviewQuery) + '"></label></div>' +
+    '<div class="ov-results" id="ov-results" aria-live="polite" hidden></div>';
   const wrap = document.createElement("section");
   wrap.className = "overview";
-  wrap.innerHTML = hero +
+  wrap.innerHTML = hero + searchBar +
     '<div class="ov-layout">' +
       '<div class="ov-grid">' + cards +
         '<button type="button" class="ov-new" id="ov-new-ws"><span class="plus">+</span><span>New workspace</span></button>' +
       "</div>" + panel +
     "</div>";
   container.appendChild(wrap);
+  const searchInput = wrap.querySelector("#ov-search");
+  let searchTimer = 0;
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { overviewQuery = searchInput.value.trim(); renderOverviewResults(wrap); }, 140);
+  });
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && searchInput.value) {
+      e.preventDefault();
+      e.stopPropagation();
+      searchInput.value = "";
+      overviewQuery = "";
+      renderOverviewResults(wrap);
+    }
+  });
+  renderOverviewResults(wrap);
   wrap.addEventListener("click", (e) => {
     const row = e.target.closest("[data-ws]");
     if (row) {

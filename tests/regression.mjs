@@ -799,3 +799,115 @@ test("the search hotkey focuses the quick search", async () => {
   assert.equal(await page.evaluate(() => document.activeElement.id), "qf-search");
   await context.close();
 });
+
+test("the editor groups its fields and keeps rarely used ones collapsed for a new item", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.getElementById("fab-add-item-btn").click());
+  await settle(page, 400);
+  assert.equal(await page.locator("#ed-photos").evaluate((e) => e.open), true);
+  assert.equal(await page.locator("#ed-price").evaluate((e) => e.open), true);
+  assert.equal(await page.locator("#ed-status").evaluate((e) => e.open), false);
+  assert.equal(await page.locator("#ed-details").evaluate((e) => e.open), false);
+  assert.equal(await page.locator("#m-name").getAttribute("aria-required"), "true");
+  await context.close();
+});
+
+test("an empty name shows an inline error, focuses the field and does not save", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.getElementById("fab-add-item-btn").click());
+  await page.locator("#m-save").click();
+  await settle(page, 300);
+  assert.equal(await page.locator("#m-name-error").innerText(), "Give the item a name.");
+  assert.equal(await page.locator("#m-name").getAttribute("aria-invalid"), "true");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "m-name");
+  assert.equal(await page.locator("#modal-bg.show").count(), 1);
+  await page.locator("#m-name").fill("Now valid");
+  assert.equal(await page.locator("#m-name-error").isVisible(), false);
+  await context.close();
+});
+
+test("group summaries describe what an item already has and open the groups that hold data", async () => {
+  const { context, page } = await openApp();
+  await menuAction(page, "item-pack", "edit");
+  await settle(page, 400);
+  assert.equal(await page.locator("#ed-sum-photos").innerText(), "1 photo");
+  assert.equal(await page.locator("#ed-sum-price").innerText(), "2 shops");
+  assert.match(await page.locator("#ed-sum-status").innerText(), /instalment plan/);
+  assert.equal(await page.locator("#ed-status").evaluate((e) => e.open), true);
+  await page.locator("#m-cond").selectOption("repair");
+  assert.match(await page.locator("#ed-sum-status").innerText(), /Needs repair/);
+  await context.close();
+});
+
+test("Enter in the name field saves the item", async () => {
+  const { context, page } = await openApp();
+  await page.evaluate(() => document.getElementById("fab-add-item-btn").click());
+  await page.locator("#m-name").fill("Enter saved");
+  await page.locator("#m-name").press("Enter");
+  await page.waitForFunction(() => !document.querySelector("#modal-bg.show"));
+  assert.equal(await page.locator(".card .name-en", { hasText: "Enter saved" }).count(), 1);
+  await context.close();
+});
+
+test("a duplicate name with shops asks inside the app, not with a browser dialog", async () => {
+  const { context, page } = await openApp();
+  let nativeDialog = false;
+  page.on("dialog", async (d) => { nativeDialog = true; await d.dismiss(); });
+  await page.evaluate(() => document.getElementById("fab-add-item-btn").click());
+  await page.locator("#m-name").fill("2-Person Backpacking Tent");
+  await page.locator("#m-cat").selectOption("Camping");
+  await page.locator("#m-provider-add").click();
+  await page.locator("#m-provider-list input").first().fill("https://example.com/other-shop");
+  await page.locator("#m-save").click();
+  await page.locator("#confirm-bg.show").waitFor();
+  assert.match(await page.locator("#confirm-message").innerText(), /already exists/);
+  assert.equal(await page.locator("#confirm-ok").innerText(), "Merge into existing");
+  await page.locator("#confirm-ok").click();
+  await settle(page, 600);
+  assert.equal(nativeDialog, false);
+  assert.equal(await page.locator(".card .name-en", { hasText: "2-Person Backpacking Tent" }).count(), 1);
+  await context.close();
+});
+
+test("a brand new library explains the first three steps", async () => {
+  const { context, page } = await openApp();
+  const empty = join(tmpdir(), `inventory-empty-${process.pid}.json`);
+  writeFileSync(empty, JSON.stringify({ version: 9, title: "Fresh", workspaces: [{ id: "w", name: "Main", categories: [], items: [] }] }));
+  await page.setInputFiles("#import-json-file", empty);
+  await settle(page, 800);
+  if (await page.locator("#confirm-bg.show").count()) await page.locator("#confirm-ok").click();
+  await settle(page, 600);
+  assert.equal(await page.locator(".onboarding .ob-steps li").count(), 3);
+  assert.equal(await page.locator(".onboarding li.current strong").innerText(), "Create a section");
+  await page.locator("#ob-add-section").click();
+  await page.locator("#s-name").fill("Tools");
+  await page.locator("#s-save").click();
+  await settle(page, 600);
+  assert.equal(await page.locator(".onboarding").count(), 0);
+  assert.match(await page.locator(".ob-hint").innerText(), /add your first item/i);
+  await context.close();
+});
+
+test("the overview searches every workspace and opens the item in its workspace", async () => {
+  const { context, page } = await openApp();
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 500);
+  await page.locator("#ov-search").fill("multimeter");
+  await settle(page, 600);
+  assert.equal(await page.locator(".ov-hit-list li").count(), 1);
+  assert.match(await page.locator(".ov-hit-list").innerText(), /Workshop/);
+  assert.equal(await page.locator(".ov-layout").isVisible(), false);
+  await page.locator(".ov-hit-list .ov-attn-row").click();
+  await settle(page, 600);
+  assert.equal(await page.locator('.card[data-id="item-meter"]').count(), 1);
+  assert.equal(await page.evaluate(() => document.body.classList.contains("overview-mode")), false);
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 400);
+  await page.locator("#ov-search").fill("zzzz");
+  await settle(page, 500);
+  assert.match(await page.locator("#ov-results").innerText(), /Nothing matches/);
+  await page.locator("#ov-search").press("Escape");
+  await settle(page, 400);
+  assert.equal(await page.locator(".ov-layout").isVisible(), true);
+  await context.close();
+});

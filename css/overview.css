@@ -77,3 +77,10 @@
   .ov-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ov-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.ov-searchbar { display: flex; }
+.ov-searchbar .qf-search { max-width: 520px; width: 100%; }
+#ov-search { padding-left: 40px; }
+.ov-results { padding: 18px; border: 1px solid var(--border); border-radius: 22px; background: var(--panel); }
+.ov-results[hidden], .ov-layout[hidden] { display: none; }
+.ov-results h3 { margin: 0 0 10px; font-size: 15px; }
+.ov-hit-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; }

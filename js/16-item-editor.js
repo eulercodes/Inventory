@@ -270,6 +270,59 @@ function defaultSectionName() {
   return state.sections.includes(DEFAULT_SECTION) ? DEFAULT_SECTION : state.sections[0];
 }
 
+
+function editorSpecCount() {
+  return specDraft.filter(f => String(f.value == null ? "" : f.value).trim()).length;
+}
+
+function refreshEditorSummaries() {
+  const photos = document.getElementById("ed-sum-photos");
+  photos.textContent = mImages.length ? mImages.length + (mImages.length === 1 ? " photo" : " photos") : "None yet";
+  const price = document.getElementById("ed-sum-price");
+  const shops = mProviders.filter(p => String(p.url || "").trim()).length;
+  const manual = Number(document.getElementById("m-price").value) || 0;
+  price.textContent = shops ? shops + (shops === 1 ? " shop" : " shops") : (manual ? formatPrice(manual) + " " + currency() : "No price yet");
+  const cond = document.getElementById("m-cond").value;
+  const acq = document.getElementById("m-acq").value;
+  const bits = [];
+  if (cond) bits.push(({ good: "Good", repair: "Needs repair", replace: "To replace" })[cond] || cond);
+  if (acq) bits.push("acquired " + acq);
+  if (mPurchase.bnpl.length) bits.push(mPurchase.bnpl.length + (mPurchase.bnpl.length === 1 ? " instalment plan" : " instalment plans"));
+  document.getElementById("ed-sum-status").textContent = bits.length ? bits.join(" · ") : "Not set";
+  const n = editorSpecCount();
+  document.getElementById("ed-sum-details").textContent = n ? n + (n === 1 ? " field" : " fields") : "None";
+}
+
+function clearEditorErrors() {
+  const nameErr = document.getElementById("m-name-error");
+  nameErr.hidden = true;
+  nameErr.textContent = "";
+  document.getElementById("m-name").removeAttribute("aria-invalid");
+  const form = document.getElementById("m-form-error");
+  form.hidden = true;
+  form.textContent = "";
+}
+
+function editorError(message, field, groupId) {
+  const form = document.getElementById("m-form-error");
+  form.textContent = message;
+  form.hidden = false;
+  if (groupId) document.getElementById(groupId).open = true;
+  if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+}
+
+function resetEditorChrome(item) {
+  clearEditorErrors();
+  document.getElementById("ed-body").scrollTop = 0;
+  const hasSpecs = !!(item && item.specs && specsHasContent(item.specs));
+  const hasStatus = !!(item && (item.condition || item.acquiredAt || ((item.purchase && item.purchase.bnpl) || []).length));
+  document.getElementById("ed-photos").open = true;
+  document.getElementById("ed-price").open = true;
+  document.getElementById("ed-status").open = hasStatus;
+  document.getElementById("ed-details").open = hasSpecs;
+  refreshEditorSummaries();
+}
+
 function openModalForAdd(sectionName) {
   if (needsList()) return;
   if (!state.sections.length) {
@@ -293,7 +346,7 @@ function openModalForAdd(sectionName) {
   mPurchase = { cash: true, bnpl: [] };
   renderPurchaseList();
   fillSpecForm(null);
-  modalBg.firstElementChild.scrollTop = 0;
+  resetEditorChrome(null);
   fillSectionSelect(typeof sectionName === "string" ? sectionName : defaultSectionName());
   modalBg.classList.add("show");
   document.getElementById("m-name").focus();
@@ -317,7 +370,7 @@ function openModalForEdit(item) {
   if (mPurchase.bnpl.length) mPurchase.cash = false;
   renderPurchaseList();
   fillSpecForm(item.specs);
-  modalBg.firstElementChild.scrollTop = 0;
+  resetEditorChrome(item);
   fillSectionSelect(item.category);
   modalBg.classList.add("show");
   document.getElementById("m-name").focus();
@@ -607,16 +660,28 @@ document.getElementById("m-pm-add-btn").addEventListener("click", addPaymentMeth
   if (e.key === "Enter") { e.preventDefault(); addPaymentMethod(); }
 }));
 
-document.getElementById("m-save").addEventListener("click", () => {
-  const name = document.getElementById("m-name").value.trim();
-  if (!name) { showToast("Name is required", "error"); return; }
+document.getElementById("m-save").addEventListener("click", async () => {
+  clearEditorErrors();
+  const nameInput = document.getElementById("m-name");
+  const name = nameInput.value.trim();
+  if (!name) {
+    const err = document.getElementById("m-name-error");
+    err.textContent = "Give the item a name.";
+    err.hidden = false;
+    nameInput.setAttribute("aria-invalid", "true");
+    nameInput.focus();
+    return;
+  }
   const providers = [];
   for (let k = 0; k < mProviders.length; k++) {
     const raw = mProviders[k];
     const urlRaw = String(raw.url || "").trim();
     if (!urlRaw) continue;
     const url = safeHref(urlRaw);
-    if (!url) { showToast("One of the provider links isn't allowed. Use a normal http(s) link.", "error"); return; }
+    if (!url) {
+      editorError("One of the shop links is not allowed. Use a normal http or https link.", document.querySelector("#m-provider-list input"), "ed-price");
+      return;
+    }
     providers.push({
       id: raw.id || ("prov-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
       url: url,
@@ -625,7 +690,10 @@ document.getElementById("m-save").addEventListener("click", () => {
     });
   }
   const faVal = cleanName(document.getElementById("m-name-fa").value);
-  if ((state.paymentMethods || []).some(m => pmKey(m.name) === pmKey(faVal))) { showToast("Second name can't be a payment method name", "error"); return; }
+  if ((state.paymentMethods || []).some(m => pmKey(m.name) === pmKey(faVal))) {
+    editorError("The second name cannot be the name of a payment method.", document.getElementById("m-name-fa"));
+    return;
+  }
   const manualPrice = Math.max(0, Number(document.getElementById("m-price").value) || 0);
   const fields = {
     category: catSelect.value || defaultSectionName(),
@@ -656,7 +724,7 @@ document.getElementById("m-save").addEventListener("click", () => {
   } else {
     const probe = { category: fields.category, nameEn: fields.nameEn };
     const twin = state.items.find(i => dupKey(i) === dupKey(probe));
-    if (twin && providers.length && confirm('"' + twin.nameEn + '" already exists in this section.\n\nOK: merge these providers into the existing item.\nCancel: add as a separate item.')) {
+    if (twin && providers.length && await showConfirm('"' + twin.nameEn + '" already exists in this section. Merge these shops into it, or add a separate item?', { okText: "Merge into existing", cancelText: "Add separately" })) {
       providers.forEach(p => { if (!twin.providers.some(x => x.url === p.url)) twin.providers.push(p); });
       mImages.forEach(u => { if (twin.images.indexOf(u) < 0) twin.images.push(u); });
       editingId = null;
@@ -686,4 +754,17 @@ document.getElementById("m-save").addEventListener("click", () => {
   persist();
   modalBg.classList.remove("show");
   render();
+});
+
+modalBg.addEventListener("input", (e) => {
+  if (e.target.id === "m-name") clearEditorErrors();
+  refreshEditorSummaries();
+});
+modalBg.addEventListener("change", refreshEditorSummaries);
+modalBg.addEventListener("click", () => setTimeout(refreshEditorSummaries, 0));
+document.getElementById("m-name").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("m-save").click();
+  }
 });

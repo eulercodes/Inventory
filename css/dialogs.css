@@ -730,3 +730,32 @@ kbd.kbd-key {
 #ws-bg .modal { max-width: 480px; }
 #ws-move-bg .modal { max-width: 440px; }
 .migrate-modal { max-width: 520px; }
+
+.editor { padding: 0; display: flex; flex-direction: column; max-width: 660px; overflow: hidden; }
+.ed-head { padding: 22px 26px 10px; }
+.ed-head h3 { margin: 0; }
+.ed-sub { margin: 4px 0 0; font-size: 13px; color: var(--sec); }
+.ed-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 26px 12px; overscroll-behavior: contain; }
+.ed-group { margin: 0 0 12px; padding: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--panel-2); }
+.ed-basics { padding: 16px 18px 4px; }
+.ed-title { margin: 0; font-size: 14px; font-weight: 650; color: var(--text); }
+.ed-basics .ed-title { display: block; margin-bottom: 12px; }
+.ed-group > summary { display: flex; align-items: center; gap: 12px; padding: 14px 18px; list-style: none; cursor: pointer; border-radius: 18px; }
+.ed-group > summary::-webkit-details-marker { display: none; }
+.ed-group > summary::before { content: ""; flex: none; width: 8px; height: 8px; margin-right: 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s; }
+.ed-group[open] > summary::before { transform: rotate(45deg); }
+.ed-group > summary:hover { background: var(--accent-soft); }
+.ed-sum { margin-left: auto; font-size: 13px; color: var(--sec); text-align: right; }
+.ed-inner { padding: 4px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ed-inner .field, .ed-basics .field { margin-bottom: 0; }
+.ed-basics .field { margin-bottom: 14px; }
+.ed-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.req { color: var(--danger); font-weight: 700; }
+.field-error, .form-error { margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--danger); }
+.field-error[hidden], .form-error[hidden] { display: none; }
+input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.ed-foot { padding: 12px 26px 18px; border-top: 1px solid var(--border); background: var(--glass-tint-strong, var(--panel)); }
+.ed-foot .modal-actions { margin: 0; padding: 0; border: 0; }
+.ed-foot .form-error { margin: 0 0 10px; }
+@media (max-width: 600px) { .ed-row { grid-template-columns: minmax(0, 1fr); } .ed-body, .ed-head, .ed-foot { padding-left: 16px; padding-right: 16px; } }
+#confirm-bg, #provider-choice-bg { z-index: 520; }

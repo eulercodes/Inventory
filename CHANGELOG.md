@@ -4,6 +4,29 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-15
+
+A calmer item editor, guidance for new libraries and search across workspaces. Libraries from earlier versions open unchanged.
+
+### Added
+
+- Item editor in groups: Basics (name, second name, section, quantity), Photos, Price and shops, Status and payment, and Specifications. Photos and Price and shops start open. Status and payment and Specifications stay closed for a new item and open on their own when an item already has data. Every group shows a one-line summary such as "2 shops" or "Needs repair · 1 instalment plan"
+- Inline validation: a missing name is shown under the field and the field is focused. Shop link and second name problems appear in a message above the Save button instead of a brief toast
+- A required marker on Name, a sticky Save and Cancel row, and Enter in the name field saves
+- First-use guidance: a new library shows three steps (create a section, add the first item, mark it as owned). Once a section exists but no item does, a hint points to Add item
+- Search across all workspaces on the Overview, with results that show the workspace, section and price and open the item in its workspace
+- Six regression tests (64 in total)
+
+### Changed
+
+- Adding an item that already exists in the section now asks with an in-app dialog (Merge into existing or Add separately) instead of the browser's own confirm box
+- The Condition list uses the same words as the cards: Not set, Good, Needs repair, To replace
+- The price field says it is used until you add a shop
+
+### Fixed
+
+- Confirmation dialogs that open from another dialog appeared behind it and could not be clicked
+
 ## [2.2.0] - 2026-12-14
 
 A faster way to find things: search, section and status chips, and a one-list layout. Libraries from earlier versions open unchanged.
@@ -178,7 +201,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/eulercodes/Inventory/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/eulercodes/Inventory/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/eulercodes/Inventory/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/eulercodes/Inventory/compare/v2.0.0...v2.1.0

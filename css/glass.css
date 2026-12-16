@@ -119,3 +119,5 @@ body.lite-glass .card.cond-replace { background: linear-gradient(145deg, var(--g
 .seg-btn.active { background: var(--glass-tint-strong); box-shadow: inset 0 1px 0 var(--glass-edge), 0 1px 3px rgba(15, 23, 42, 0.14); }
 .qf-search input { background: var(--glass-tint-strong); }
 .flag-cat { background: var(--glass-tint-soft); border-color: var(--glass-line); }
+.ov-results { background: linear-gradient(145deg, var(--glass-sheen), transparent 42%), var(--glass-tint); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow); border-radius: 28px; }
+#ov-search { background: var(--glass-tint-strong); }

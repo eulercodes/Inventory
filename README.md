@@ -44,7 +44,8 @@ The interface uses a liquid glass look. Split your stuff into **workspaces** suc
 - Items grouped into sections and into status groups: To buy, Owned (good), Needs repair, To replace, Switched off
 - Several photos per item, several providers per item, each with its own link, price and stock status
 - Quantity, extra costs, percentage or fixed discounts, payment plans, weight, packed size and custom spec fields
-- Optional second name for local names or model numbers, with right-to-left support
+- A grouped item editor with inline validation and one-line group summaries, and optional second names for local names or model numbers, with right-to-left support
+- Guidance for new libraries, and search across all workspaces from the Overview
 
 **Work quickly**
 

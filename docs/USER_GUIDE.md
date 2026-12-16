@@ -58,19 +58,17 @@ When the page is served together with a `LIBRARY.json`, that file loads automati
 
 ## Working with items
 
-Open the quick menu (the round `+` button at the bottom right) and choose **Add new item**, or press `n`. You can also click the **Add item** tile in a section.
+Open the quick menu (the round `+` button at the bottom right) and choose **Add new item**, or press `n`. You can also click the **Add item** tile in a section. The editor is split into groups, and only the name is required.
 
-| Field | Notes |
+| Group | Contents |
 | :-- | :-- |
-| Name | The main name |
-| Second name or note | Optional. Useful for a local name or a model number. Text direction adapts to the script you type |
-| Images | Upload photos or paste links. Click a photo to make it the main image |
-| Providers | Add one or more shops, each with a link, a price and a stock flag. The active provider feeds the card's price and stock. Switch it from the card at any time |
-| Price | Used only when there are no providers |
-| Quantity | Multiplies the price in the totals |
-| Section | Which section the item belongs to |
-| Acquired on | Filled in automatically when you mark the item as owned |
-| Condition | Good, Repair or Replace |
+| Basics | Name (required), second name or note, section, quantity |
+| Photos | Upload photos or paste links. Click a photo to make it the main image |
+| Price and shops | A price, used until you add a shop. Shops, each with a link, a price and a stock flag. The card shows the active shop, and you can switch it from the card |
+| Status and payment | Condition, acquired date and payment methods. Closed for a new item and opened automatically when the item has data |
+| Specifications | Weight, packed size and your own fields. Same behavior |
+
+Each group header shows a short summary, so you can see what an item has without opening everything. A missing name is shown right under the field. If you add an item that already exists in the section, the app asks whether to merge the shops into the existing item or add it separately.
 
 ### The card
 
@@ -96,6 +94,10 @@ Create sections from the quick menu with **Add new section**. Drag the grip hand
 ## Totals
 
 The cards at the top show owned value, value still to buy, overall total, extra costs, discount total, items needing attention, total weight and total volume. The weight and volume cards tell you how many items are missing data. Use the display settings button next to **Collapse all** to choose which cards are visible and how volume is calculated.
+
+## Finding things across workspaces
+
+On the **Overview**, the search box looks through every workspace at once. Results show the workspace, section and price, and clicking one opens the item in its workspace. `Esc` clears the search.
 
 ## Finding things
 

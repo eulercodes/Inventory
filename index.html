@@ -250,84 +250,114 @@
 </div>
 
 <div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal">
-    <h3 id="modal-title">Add New Item</h3>
-    <div class="field">
-      <label for="m-name">Name</label>
-      <input type="text" id="m-name" placeholder="e.g. Folding Saw">
+  <div class="modal editor">
+    <header class="ed-head">
+      <h3 id="modal-title">Add New Item</h3>
+      <p class="ed-sub">Only the name is needed. Everything else can be added later.</p>
+    </header>
+    <div class="ed-body" id="ed-body">
+      <section class="ed-group ed-basics" aria-labelledby="ed-t-basics">
+        <h4 class="ed-title" id="ed-t-basics">Basics</h4>
+        <div class="field">
+          <label for="m-name">Name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+          <input type="text" id="m-name" placeholder="e.g. Folding Saw" autocomplete="off" aria-required="true" aria-describedby="m-name-error">
+          <p class="field-error" id="m-name-error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="m-name-fa">Second name or note</label>
+          <input type="text" id="m-name-fa" autocomplete="off" name="second-name" placeholder="Local name, model number, …">
+        </div>
+        <div class="ed-row">
+          <div class="field">
+            <label for="m-cat">Section</label>
+            <select id="m-cat"></select>
+          </div>
+          <div class="field">
+            <label for="m-count">Quantity</label>
+            <input type="number" id="m-count" placeholder="1" min="1" step="1" value="1">
+          </div>
+        </div>
+      </section>
+      <details class="ed-group" id="ed-photos" open>
+        <summary><span class="ed-title">Photos</span><span class="ed-sum" id="ed-sum-photos"></span></summary>
+        <div class="ed-inner">
+          <span class="hint">Click + to upload photos, or paste a link. Click a photo to make it the main image.</span>
+          <div class="img-gallery" id="m-img-gallery"></div>
+          <input type="file" id="m-img-file" accept="image/*" multiple style="display:none">
+          <span class="hint" id="m-img-upload-hint" hidden>Preparing images…</span>
+          <div class="img-link-row">
+            <input type="text" id="m-img-link" placeholder="Paste an image link (https://...)" aria-label="Image link">
+            <button type="button" class="btn" id="m-img-link-add">Add link</button>
+          </div>
+        </div>
+      </details>
+      <details class="ed-group" id="ed-price" open>
+        <summary><span class="ed-title">Price and shops</span><span class="ed-sum" id="ed-sum-price"></span></summary>
+        <div class="ed-inner">
+          <div class="field" id="m-price-field">
+            <label for="m-price">Price (<span class="cur-label">Toman</span>)</label>
+            <input type="number" id="m-price" placeholder="0" min="0">
+            <span class="hint">Used until you add a shop. Once there is a shop, its price is used instead.</span>
+          </div>
+          <div class="field">
+            <label>Shops</label>
+            <span class="hint">Add the shops that sell this item, each with its own link, price and stock status. The card shows the active shop, and you can switch it from the card.</span>
+            <div class="provider-list" id="m-provider-list"></div>
+            <button type="button" class="btn" id="m-provider-add">+ Add shop</button>
+          </div>
+        </div>
+      </details>
+      <details class="ed-group" id="ed-status">
+        <summary><span class="ed-title">Status and payment</span><span class="ed-sum" id="ed-sum-status"></span></summary>
+        <div class="ed-inner">
+          <div class="ed-row">
+            <div class="field">
+              <label for="m-cond">Condition</label>
+              <select id="m-cond">
+                <option value="">Not set</option>
+                <option value="good">Good</option>
+                <option value="repair">Needs repair</option>
+                <option value="replace">To replace</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-acq">Acquired on</label>
+              <input type="date" id="m-acq">
+            </div>
+          </div>
+          <span class="hint">The date is filled in automatically when you mark an item as owned.</span>
+          <div class="field">
+            <label>Payment method</label>
+            <span class="hint">How this item can be paid for. Instalment apps you add here are available for every item.</span>
+            <div class="purchase-method-list" id="m-purchase-list"></div>
+            <button type="button" class="btn" id="m-pm-add-toggle">+ Add instalment method</button>
+            <div class="purchase-add-row" id="m-pm-add-row" hidden>
+              <input type="text" id="m-pm-name" placeholder="Method name (e.g. SnapPay)" maxlength="40" aria-label="Method name">
+              <input type="text" id="m-pm-logo" placeholder="Logo image URL (optional)" aria-label="Logo image URL">
+              <button type="button" class="btn primary" id="m-pm-add-btn">Add</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="ed-group" id="ed-details">
+        <summary><span class="ed-title">Specifications</span><span class="ed-sum" id="ed-sum-details"></span></summary>
+        <div class="ed-inner spec-section">
+          <div class="spec-list" id="m-spec-list"></div>
+          <div class="spec-add-row">
+            <input type="text" id="m-spec-label" placeholder="Field name" maxlength="40" aria-label="Field name">
+            <input type="text" id="m-spec-value" placeholder="Value" maxlength="80" aria-label="Value">
+            <button type="button" class="extra-add-btn" id="m-spec-add-btn" disabled aria-label="Add field">+</button>
+          </div>
+        </div>
+      </details>
     </div>
-    <div class="field">
-      <label for="m-name-fa">Second name / note (optional)</label>
-      <input type="text" id="m-name-fa" autocomplete="off" name="second-name" placeholder="Local name, model number, …">
-    </div>
-    <div class="field">
-      <label>Images (optional)</label>
-      <span class="hint">Click "+" to upload photos, or paste a link below. Click a photo to make it the main image.</span>
-      <div class="img-gallery" id="m-img-gallery"></div>
-      <input type="file" id="m-img-file" accept="image/*" multiple style="display:none">
-      <span class="hint" id="m-img-upload-hint" hidden>Preparing images…</span>
-      <div class="img-link-row">
-        <input type="text" id="m-img-link" placeholder="Paste an image link (https://...)">
-        <button type="button" class="btn" id="m-img-link-add">Add link</button>
+    <footer class="ed-foot">
+      <p class="form-error" id="m-form-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn" id="m-cancel">Cancel</button>
+        <button class="btn primary" id="m-save">Save</button>
       </div>
-    </div>
-    <div class="field">
-      <label>Providers (optional)</label>
-      <span class="hint">Add one or more shops that sell this item, each with its own link, price and stock status. The active provider feeds the card's price and stock; switch it from the card any time.</span>
-      <div class="provider-list" id="m-provider-list"></div>
-      <button type="button" class="btn" id="m-provider-add">+ Add provider</button>
-    </div>
-    <div class="field" id="m-price-field">
-      <label for="m-price">Price (<span class="cur-label">Toman</span>)</label>
-      <input type="number" id="m-price" placeholder="0" min="0">
-      <span class="hint">Only used when no providers are added above.</span>
-    </div>
-    <div class="field">
-      <label for="m-count">Quantity</label>
-      <input type="number" id="m-count" placeholder="1" min="1" step="1" value="1">
-    </div>
-    <div class="field">
-      <label for="m-cat">Section</label>
-      <select id="m-cat"></select>
-    </div>
-    <div class="field">
-      <label for="m-acq">Acquired on (optional)</label>
-      <input type="date" id="m-acq">
-      <span class="hint">Filled in automatically the moment you mark an item as acquired.</span>
-    </div>
-    <div class="field">
-      <label for="m-cond">Condition</label>
-      <select id="m-cond">
-        <option value="">Not set</option>
-        <option value="good">Good</option>
-        <option value="repair">Repair</option>
-        <option value="replace">Replace</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Purchasing method</label>
-      <span class="hint">How this item can be paid for. New BNPL apps you add here become available for every item.</span>
-      <div class="purchase-method-list" id="m-purchase-list"></div>
-      <button type="button" class="btn" id="m-pm-add-toggle">+ Add new BNPL method</button>
-      <div class="purchase-add-row" id="m-pm-add-row" hidden>
-        <input type="text" id="m-pm-name" placeholder="Method name (e.g. SnapPay)" maxlength="40">
-        <input type="text" id="m-pm-logo" placeholder="Logo image URL (optional)">
-        <button type="button" class="btn primary" id="m-pm-add-btn">Add</button>
-      </div>
-    </div>
-    <div class="spec-section">
-      <div class="spec-section-title">Details (optional)</div>
-      <div class="spec-list" id="m-spec-list"></div>
-      <div class="spec-add-row">
-        <input type="text" id="m-spec-label" placeholder="Field name" maxlength="40">
-        <input type="text" id="m-spec-value" placeholder="Value" maxlength="80">
-        <button type="button" class="extra-add-btn" id="m-spec-add-btn" disabled>+</button>
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn" id="m-cancel">Cancel</button>
-      <button class="btn primary" id="m-save">Save</button>
-    </div>
+    </footer>
   </div>
 </div>
 

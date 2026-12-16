@@ -187,15 +187,27 @@ function render() {
 
   const layout = computeLayout();
   renderQuickFilters();
+  if (!state.items.length && state.sections.length) {
+    const hint = document.createElement("div");
+    hint.className = "ob-hint";
+    hint.innerHTML = '<strong>Next: add your first item.</strong> Use the Add item tile below, the + button, or press N.';
+    container.appendChild(hint);
+  }
 
   if (!state.sections.length) {
     const empty = document.createElement("div");
-    empty.className = "empty-state";
+    empty.className = "empty-state onboarding";
     empty.innerHTML =
-      '<h2>Start with a section</h2>' +
-      '<p>Sections group your items, for example Camping, Kitchen or Tools. Add one, then add your first item to it.</p>' +
-      '<div class="row"><button type="button" class="btn primary">+ Add New Section</button></div>';
-    empty.querySelector("button").addEventListener("click", () => openSectionModal(null));
+      '<h2>Start your first list</h2>' +
+      '<p class="ob-lead">Three quick steps. You can change everything later.</p>' +
+      '<ol class="ob-steps">' +
+        '<li class="current"><span class="ob-num" aria-hidden="true">1</span><span><strong>Create a section</strong><span class="ob-text">Sections group items, for example Camping, Kitchen or Tools.</span></span></li>' +
+        '<li><span class="ob-num" aria-hidden="true">2</span><span><strong>Add your first item</strong><span class="ob-text">Only a name is needed. Price, photos and shops can come later.</span></span></li>' +
+        '<li><span class="ob-num" aria-hidden="true">3</span><span><strong>Mark it as owned</strong><span class="ob-text">Use the To buy chip on a card when you have it. Totals update for you.</span></span></li>' +
+      '</ol>' +
+      '<div class="row"><button type="button" class="btn primary" id="ob-add-section">+ Add a section</button></div>' +
+      '<p class="ob-more">Already have a file? Open the + menu and choose Import JSON. Tips are under Tips &amp; help.</p>';
+    empty.querySelector("#ob-add-section").addEventListener("click", () => openSectionModal(null));
     container.appendChild(empty);
     updateTotals();
     updateFilterBar();
