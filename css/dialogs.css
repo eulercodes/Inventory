@@ -48,12 +48,6 @@
     margin-top: 6px;
     padding-top: 14px;
   }
-.spec-section-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 10px;
-  }
 .spec-list { display: flex; flex-direction: column; margin-top: 2px; }
 .spec-row { margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
 .spec-row-top { display: flex; align-items: center; gap: 6px; }

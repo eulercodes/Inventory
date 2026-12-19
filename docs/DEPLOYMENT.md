@@ -28,6 +28,10 @@ Set these on the repository page so it is easy to find and looks right when shar
 
 You can also choose **Deploy from a branch** and select `main` and `/ (root)`. The app works in that mode, but the files are served unminified and the social preview tags keep their `__SITE_URL__` placeholder, so link previews will not show an image. The `.nojekyll` file is already included.
 
+## Offline use
+
+The build copies `sw.js` into the site and stamps it with the package version. On GitHub Pages and any https host the page caches itself after the first visit. Serve the whole folder from one origin, and keep `sw.js` in the same folder as `index.html` so it covers the whole app.
+
 ## Use your own data
 
 The page loads `LIBRARY.json` from the same folder on startup. To publish your own library, replace the sample `LIBRARY.json` and the `images/` folder, then commit.

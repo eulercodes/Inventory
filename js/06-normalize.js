@@ -334,15 +334,6 @@ function reconcileSections(preferred, items) {
   return sections;
 }
 
-function sectionsFromData(data, items) {
-  const listed = Array.isArray(data && data.categories)
-    ? data.categories.filter(x => typeof x === "string") : [];
-  if (data && data.version >= FILE_VERSION) return reconcileSections(listed, items);
-
-  const used = new Set(items.map(i => nameKey(i.category)));
-  return reconcileSections(listed.filter(n => used.has(nameKey(n))), items);
-}
-
 function cleanWorkspaceId(raw) {
   const id = String(raw == null ? "" : raw).trim().replace(/[^\w-]/g, "").slice(0, 48);
   return id || newWorkspaceId();

@@ -21,7 +21,7 @@
 | `css/dialogs.css` | Dialog shell and every dialog's contents |
 | `css/overview.css` | The Overview page: hero, workspace cards, attention list |
 | `css/glass.css` | The liquid glass material and ambient backdrop. Loaded last, so removing it gives the flat look |
-| `js/NN-name.js` | 24 classic scripts that share one global scope, loaded in filename order |
+| `js/NN-name.js` | 25 classic scripts that share one global scope, loaded in filename order |
 
 There is no bundler and no module system. Scripts run in the order listed in `src/partials/scripts.html`, which is the filename order, so a function declared in a later file can be called from an earlier one at run time but not while the earlier file is still loading. Top-level statements that touch the DOM or other files' state must live in the file that follows the code they depend on. The script order check in `npm run check` keeps the list and the folder in sync.
 
@@ -53,6 +53,7 @@ There is no bundler and no module system. Scripts run in the order listed in `sr
 | `22-history` | Action history |
 | `23-hotkeys` | Keyboard shortcuts |
 | `24-focus` | Returns focus to the opener when a dialog closes |
+| `25-offline` | Registers the service worker and shows offline and online notices |
 
 ## Data flow
 
@@ -86,6 +87,12 @@ LIBRARY.json ──migrate──▶ parse + normalise ──▶ workspaces[] ─
 | IndexedDB | `gearTracker.handles` | The File System Access handle of the linked file |
 
 The `gearTracker` prefix comes from the project's earlier name. It is kept on purpose: renaming the keys would orphan every existing user's autosaves and linked file. Do not change these keys without a migration.
+
+## Offline
+
+`sw.js` is a small service worker with three rules. On install it caches the shell: it reads `index.html`, finds every stylesheet, script and icon it references, and also caches `LIBRARY.json` and the images that library points to. Page loads and `LIBRARY.json` go to the network first and fall back to the cache, so your data is never older than it has to be. Every other same-origin file is served from the cache and refreshed in the background.
+
+`js/25-offline.js` registers it only over https, or on any address with `?sw=1`, so local development is never served from a stale cache. The build replaces `const VERSION = "dev"` with the package version. A new version installs a new cache and deletes the old ones.
 
 ## Browser capabilities
 

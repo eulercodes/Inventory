@@ -28,7 +28,7 @@ The site that hosts the image may block use on other pages, or the link may have
 
 ## The page looks stale after I redeploy
 
-Browsers cache static files. Reload with `Ctrl` + `Shift` + `R` (`Cmd` + `Shift` + `R` on macOS).
+The offline cache serves the previous version first and refreshes it in the background, so a new release shows up on the second load. Reload once more, or hard reload with `Ctrl` + `Shift` + `R` (`Cmd` + `Shift` + `R` on macOS). If it is still stale, clear site data for the page.
 
 ## I want to start over
 
@@ -37,3 +37,7 @@ Create a new library from the welcome dialog, or replace `LIBRARY.json` with an 
 ## Still stuck
 
 Open an issue with your browser and version, what you did, what you expected and what happened. Remove private data from anything you attach.
+
+## Does it really work offline?
+
+Open the live page once while online, wait a few seconds, then turn off your network and reload. You should see a notice that you are offline and everything should still work. Offline support needs https, so it does not run when you open the file from disk, and on localhost it only runs with `?sw=1` added to the address.

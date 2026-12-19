@@ -4,6 +4,23 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-16
+
+Offline support. Libraries from earlier versions open unchanged.
+
+### Added
+
+- A service worker (`sw.js`). After one visit over https, the page, its styles, scripts, icons, the sample library and its images are cached, and the app reloads and works with no connection. The shell is refreshed in the background, so a new release appears on the next reload. `LIBRARY.json` and page loads go to the network first and fall back to the cache
+- Notices when the connection drops and when it returns. Changes always stay in the browser or in the linked file
+- The production build stamps the cache with the package version and removes caches from older releases
+- On localhost the worker stays off unless the address has `?sw=1`, so development is never served from a stale cache
+- Three regression tests, including a real offline reload and a check that hostile names and links in a library are shown as text and never run (67 in total)
+- `docs/ROADMAP.md` lists what is deliberately not done and where to extend the project
+
+### Removed
+
+- A leftover section parser and two unused style rules
+
 ## [2.3.0] - 2026-12-15
 
 A calmer item editor, guidance for new libraries and search across workspaces. Libraries from earlier versions open unchanged.
@@ -201,7 +218,8 @@ First public release.
 - File format version stays at 8. Existing library files load unchanged
 - Browser storage keys are unchanged, so existing autosaves, hotkeys and linked files keep working
 
-[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/eulercodes/Inventory/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/eulercodes/Inventory/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/eulercodes/Inventory/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/eulercodes/Inventory/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/eulercodes/Inventory/compare/v2.1.0...v2.1.1

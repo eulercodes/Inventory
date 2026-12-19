@@ -911,3 +911,69 @@ test("the overview searches every workspace and opens the item in its workspace"
   assert.equal(await page.locator(".ov-layout").isVisible(), true);
   await context.close();
 });
+
+test("after one visit the app reloads and works with no connection", async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(() => localStorage.setItem("gearTracker.tipsSeen.v1", "1"));
+  const page = await context.newPage();
+  await page.goto(base + "?sw=1");
+  await page.waitForSelector(".card");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 15000 });
+  await context.setOffline(true);
+  await page.waitForSelector(".toast", { timeout: 5000 });
+  assert.match(await page.locator(".toast").last().innerText(), /offline/i);
+  await page.reload();
+  await page.waitForSelector(".card", { timeout: 15000 });
+  assert.equal(await cards(page), activeCount);
+  await page.locator('.ws-link[data-ws="ws-workshop"]').click();
+  await settle(page, 500);
+  assert.equal(await cards(page), sample.workspaces[1].items.length);
+  await context.setOffline(false);
+  await context.close();
+});
+
+test("the service worker is not registered on plain localhost without the flag", async () => {
+  const { context, page } = await openApp();
+  assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length), 0);
+  await context.close();
+});
+
+test("hostile names and links in a library are shown as text and never run", async () => {
+  const evil = '<img src=x onerror="window.__pwned=1"><script>window.__pwned=1</script>';
+  const lib = {
+    version: 9,
+    title: evil,
+    emoji: evil,
+    workspaces: [{
+      id: "ws-evil",
+      name: evil,
+      emoji: evil,
+      categories: [evil],
+      items: [{
+        id: "evil-1", category: evil, nameEn: evil, nameFa: evil, count: 1, checked: false, enabled: true, order: 0,
+        images: ["javascript:window.__pwned=1", "data:text/html,<script>window.__pwned=1</script>"],
+        providers: [{ id: "p1", url: "javascript:window.__pwned=1", price: 5, inStock: true }],
+        primaryProviderId: "p1", purchase: { cash: true, bnpl: [] }, extraCosts: [{ id: "c", label: evil, amount: 1 }]
+      }]
+    }]
+  };
+  const file = join(tmpdir(), `inventory-evil-${process.pid}.json`);
+  writeFileSync(file, JSON.stringify(lib));
+  const { context, page } = await openApp();
+  await page.setInputFiles("#import-json-file", file);
+  await settle(page, 800);
+  if (await page.locator("#confirm-bg.show").count()) await page.locator("#confirm-ok").click();
+  await settle(page, 800);
+  await page.locator("#ws-overview-btn").click();
+  await settle(page, 500);
+  await page.locator(".ov-open").first().click();
+  await settle(page, 500);
+  await card(page, "evil-1").locator(".details-toggle").click();
+  await settle(page, 400);
+  assert.equal(await page.evaluate(() => window.__pwned), undefined);
+  assert.equal(await page.locator('img[src="x"]').count(), 0);
+  assert.ok((await page.locator(".name-en").first().innerText()).includes("<img"));
+  assert.equal(await page.locator('a[href^="javascript:"]').count(), 0);
+  await context.close();
+});

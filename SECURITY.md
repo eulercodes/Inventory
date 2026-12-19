@@ -18,5 +18,6 @@ You can expect an acknowledgement within a few days. Fixes are published togethe
 ## Scope notes
 
 - The app runs entirely in your browser and uploads nothing.
-- Library files can contain links and images from other sites. They are escaped before display, but treat library files from other people as untrusted input.
+- Library files can contain links and images from other sites. Names, notes and links are escaped before display and a regression test loads a library full of hostile markup and `javascript:` links to confirm nothing runs. Still, treat library files from other people as untrusted input.
+- The service worker only caches files from its own origin.
 - Anything you commit to a public repository is public. Do not commit data you want to keep private.

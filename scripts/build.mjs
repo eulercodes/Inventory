@@ -39,4 +39,8 @@ html = siteUrl ? html.replaceAll("__SITE_URL__", siteUrl) : html.replace(/^.*__S
 const out = await minify(html, { collapseWhitespace: true, conservativeCollapse: true, removeComments: true, removeRedundantAttributes: true });
 writeFileSync(join(dist, "index.html"), out);
 
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const worker = readFileSync(join(root, "sw.js"), "utf8").replace('const VERSION = "dev";', `const VERSION = ${JSON.stringify(pkg.version)};`);
+writeFileSync(join(dist, "sw.js"), worker);
+
 console.log(`Built dist: html ${Buffer.byteLength(out)} B, css ${Buffer.byteLength(cssOut.styles)} B, js ${Buffer.byteLength(jsOut.code)} B`);

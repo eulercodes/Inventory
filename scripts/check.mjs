@@ -41,6 +41,11 @@ cssFiles.forEach((f) => {
   if ((code.match(/\{/g) || []).length !== (code.match(/\}/g) || []).length) fail(`css/${f}: unbalanced braces`);
 });
 
+const worker = read("sw.js");
+try { new Script(worker, { filename: "sw.js" }); } catch (e) { fail(`sw.js: ${e.message}`); }
+if (!worker.includes('const VERSION = "dev";')) fail('sw.js: expected const VERSION = "dev"; for the build to replace');
+if (/^\s*\/\/|^\s*\/\*/m.test(worker)) fail("sw.js: contains a comment");
+
 const fileVersion = Number((combined.match(/const FILE_VERSION = (\d+);/) || [])[1]);
 if (!fileVersion) fail("FILE_VERSION not found");
 

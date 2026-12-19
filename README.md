@@ -67,7 +67,7 @@ The interface uses a liquid glass look. Split your stuff into **workspaces** suc
 - A liquid glass interface: translucent, blurred panels over a soft backdrop that follows the theme, in five themes with light and dark mode
 - Responsive layout with a slide-in sidebar on phones and 44 px touch targets
 - Keyboard-accessible menus and dialogs, visible focus, reduced-motion support
-- Works fully offline once loaded
+- Works offline after the first visit: a small service worker caches the app, and your data stays in the browser or in your linked file
 
 ## Screenshots
 
@@ -161,6 +161,7 @@ Nothing is uploaded anywhere. The page only requests its own `LIBRARY.json` from
 | [Architecture](docs/ARCHITECTURE.md) | File layout, load order, storage keys, design decisions |
 | [Design system](docs/redesign/DESIGN_SYSTEM.md) | Tokens, components and the principles behind the interface |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Common problems and fixes |
+| [Roadmap and limits](docs/ROADMAP.md) | What is not done yet and where to extend it |
 | [Redesign notes](docs/redesign/BASELINE.md) | Baseline record, card audit and UX review |
 | [Changelog](CHANGELOG.md) | Release notes |
 
@@ -176,6 +177,7 @@ Inventory/
 ├── images/                 Illustrations used by the sample data
 ├── favicon.svg
 ├── manifest.webmanifest
+├── sw.js                   Service worker for offline use
 ├── 404.html
 ├── assets/                 Banner, logo, icons, social preview, screenshots
 ├── docs/                   User guide, data format, architecture, deployment
